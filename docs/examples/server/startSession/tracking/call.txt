@@ -1,0 +1,3 @@
+sdk: sdk.startSession(kind: "capture", eventFields: ["faces.attributes.age", "faces.attributes.gender", "faces.quality.bestShot", "faces.headPose"])
+http: POST /api/face/execute  Authorization: Bearer $FACE_TOKEN
+note: eventFields takes any analyzeFaces field, and each frame runs only those models. Up to 64 sessions are open at once. Sessions live in the library process. Over HTTP they go through the dispatcher, so one service process must handle the whole session.

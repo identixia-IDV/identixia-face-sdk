@@ -1,0 +1,2 @@
+sdk: sdk.assessLiveness(photoBytes, policy: "<policy>")
+http: POST /api/face/v1/liveness/assess  Authorization: Bearer $FACE_TOKEN

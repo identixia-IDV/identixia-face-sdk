@@ -1,0 +1,3 @@
+sdk: sdk.cropFace(photoBytes, crop: {padding: 0.2})
+http: POST /api/face/v1/faces/crop  Authorization: Bearer $FACE_TOKEN
+note: croppedImage is a named output part when the response is multipart.

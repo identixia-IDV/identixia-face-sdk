@@ -1,0 +1,50 @@
+schema: ix.face/1
+release: face.2.0.0
+rule: >
+  A mobile pipeline is a commercial on-device product. The language
+  package opens it through the platform ABI or the named functions. A handoff product keeps the
+  mobile.v5 template on the device and posts the best-shot image to the
+  server service. Detection, landmarks, recognition, attributes, quality, and
+  eye state are float16 networks. The presentation-attack set keeps int8 weights.
+
+pipelines:
+  - id: mobile.inspect.v1
+    product: on-device inspection
+    detector: {source: detection/face_detector, input: 512, precision: detection/thresholds.bin, filter: detection/filter, orientation: detection/orientation}
+    landmarks: {scheme: mobile.29, source: landmarks/landmarks, presence: landmarks/presence}
+    attributes:
+      demographics: {source: attributes/demographics, fields: [age, gender, ethnicity]}
+      appearance: {source: attributes/appearance, fields: [headwear, glasses, facialHair, hairType, hairColor]}
+      smile: attributes/smile
+      eyesOpen: eyes/eye_openness
+    quality: {bestShot: quality/best_shot, headPose: quality/head_angles, occlusion: quality/occlusion}
+    age: attributes/demographics
+    operations: [detectFaces, getFaceLandmarks, estimateAge, getFaceAttributes, assessFaceQuality, estimateHeadPose]
+
+  - id: mobile.verify.v1
+    product: on-device 1:1
+    operations: [extractFaceTemplate, compareFaces, verifyFace]
+    recognition: {align: recognition/align, extractor: recognition/extractor, matcher: recognition/matcher.bin}
+    template: {formatId: mobile.v5, dimensions: 256}
+    policy: verify.selfie.v1
+    threshold: 0.7
+
+  - id: mobile.pad.v1
+    product: presentation-attack observation
+    operation: detectPresentationAttack
+    models: {detector: liveness/detector, compute: [pad_a1, pad_b, pad_c1], fuse: linear}
+    result: score
+
+  - id: mobile.capture.v1
+    product: capture
+    operations: [detectFaces, startSession, submitFrame, readSessionEvents, getBestShot, finishSession, cancelSession]
+    run: startSession, then submitFrame for each camera frame, then readSessionEvents, getBestShot, finishSession
+    bestShot: the frame whose largest face has the highest best-shot score
+
+  - id: mobile.handoff.onboard.v1
+    product: capture then server kyc
+    steps:
+      - mobile.capture.v1
+      - face.onboard.method3.v1
+    bind: best-shot image bytes are the server selfie
+    template: stays on the device

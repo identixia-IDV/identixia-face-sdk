@@ -1,0 +1,18 @@
+{
+  "schema": "ix.face/1",
+  "operation": "enrollFace",
+  "input": {
+    "galleryId": "visitors",
+    "subjectId": "person-1",
+    "templateId": "tpl-1",
+    "source": {
+      "subject": {
+        "image": {
+          "part": "portrait"
+        }
+      }
+    },
+    "expectedRevision": "r1"
+  },
+  "idempotencyKey": "enroll-tpl-1"
+}

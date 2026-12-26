@@ -1,0 +1,30 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getCapabilities",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-getCapabilities",
+    "requestId": "r-getCapabilities",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.inspect.v1"
+  },
+  "result": {
+    "release": "face.2.0.0",
+    "platform": "android-arm64-v8a",
+    "pipelines": [
+      "mobile.inspect.v1",
+      "mobile.verify.v1",
+      "mobile.pad.v1"
+    ],
+    "operations": [
+      "detectFaces"
+    ],
+    "capabilities": [],
+    "limits": {
+      "maxFaces": 50
+    }
+  },
+  "error": null
+}

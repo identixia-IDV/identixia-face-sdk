@@ -1,0 +1,2 @@
+sdk: sdk.createGallery("visitors", formatId: "server3.identify.v1", modelRevision: "server3.r1", idempotencyKey: "create-visitors")
+http: POST /api/face/v1/galleries/create  Authorization: Bearer $FACE_TOKEN

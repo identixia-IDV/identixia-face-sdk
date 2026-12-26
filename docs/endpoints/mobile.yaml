@@ -1,0 +1,1274 @@
+---
+schema: ix.face/1
+pipelinesDocument: pipelines/mobile.yaml
+call: in-process
+remote: endpoints/server.yaml
+rules:
+- Local calls use the same request envelope as the server, with no HTTP route.
+- An operation outside the open pipeline returns unsupported before inference.
+  pipeline open means the call runs on the pipeline already opened.
+- mobile.pad.v1 returns a score. A verdict field is unsupported.
+- Gender and ethnicity are returned only when the caller lists those fields and the
+  license allows them.
+- Gallery, job, workflow, deepfake, and server-template search run only by calling the
+  server endpoints.
+- A face result carries confidence, rawScore, and filterScore. Every face result has a
+  top-level orientation. When no face is found, the image is turned once by the orientation
+  network and searched again; boxes and points stay in the original image.
+exampleNote: Request options are listed in endpoints/request-options.yaml. Each local operation has a cases list. The sdk line is the on-device
+  call. There is no HTTP path. Placeholder strings mark engine output. A remote call
+  uses the matching case in endpoints/server.yaml.
+hostOnly:
+- name: warmUp
+  pipeline: open
+  input:
+    requests: []
+  result:
+  - loaded
+  - reused
+  cases:
+  - name: local
+    sdk: sdk.warmUp([detectRequest])
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: warmUp
+      input:
+        requests:
+        - schema: ix.face/1
+          operation: detectFaces
+          input:
+            image:
+              part: photo
+          fields:
+          - faces.boundingBox
+    response:
+      schema: ix.face/1
+      operation: warmUp
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-warmUp
+        requestId: r-warmUp
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        loaded:
+        - face.detection
+        reused: []
+      error: null
+- name: getLicenseStatus
+  pipeline: open
+  input: {}
+  result:
+  - active
+  - tier
+  - recognition
+  - liveness
+  - licenseId
+  - customer
+  - issuedAt
+  - expiry
+  - daysRemaining
+  - reason
+  - sdks
+  - platforms
+  - allowVM
+  - allowDocker
+  - maxInstances
+  - document
+  cases:
+  - name: local
+    sdk: sdk.getLicenseStatus()
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getLicenseStatus
+      input: {}
+    response:
+      schema: ix.face/1
+      operation: getLicenseStatus
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getLicenseStatus
+        requestId: r-getLicenseStatus
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        active: true
+        tier: full
+        recognition: true
+        liveness: true
+        licenseId: IX-20261217-4F2A9C1E
+        customer: Example Customer
+        issuedAt: '2026-12-17'
+        expiry: '2030-12-31'
+        daysRemaining: 1475
+        sdks:
+        - face
+        - document
+        platforms:
+        - LINUX
+        - DOCKER
+        allowVM: false
+        allowDocker: true
+        maxInstances: 2
+        document:
+          level: 2
+          levelName: RECOGNITION_AUTHENTICITY
+          types:
+          - ID_CARD
+          - PASSPORT
+          - DRIVING_LICENSE
+          permissions:
+          - Doc.Common.Locate
+          - Doc.Common.DocumentType
+          - Doc.Recognition.OCR
+          - Doc.Recognition.MRZ
+          - Doc.Authenticity.Verify
+          - Doc.Quality.Glare
+          countries: all
+      error: null
+  - name: expired
+    sdk: sdk.getLicenseStatus()
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getLicenseStatus
+      input: {}
+    response:
+      schema: ix.face/1
+      operation: getLicenseStatus
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getLicenseStatus-expired
+        requestId: r-getLicenseStatus-expired
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        active: false
+        tier: none
+        recognition: false
+        liveness: false
+        expiry: '2026-11-30'
+        daysRemaining: -17
+        reason: expired
+      error: null
+    note: A license that was rejected or has run out. reason is not_activated, malformed, invalid_signature, wrong_device, sdk_not_licensed, platform_denied, docker_denied, vm_denied, expired, or instance_limit.
+- name: activateLicense
+  pipeline: open
+  input:
+    license: string
+  result:
+  - active
+  - tier
+  - recognition
+  - liveness
+  - licenseId
+  - customer
+  - issuedAt
+  - expiry
+  - daysRemaining
+  - reason
+  - sdks
+  - platforms
+  - allowVM
+  - allowDocker
+  - maxInstances
+  - document
+  cases:
+  - name: local
+    sdk: sdk.activateLicense("IX2.<payload>.<sig>")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: activateLicense
+      input:
+        license: IX2.<payload>.<sig>
+    response:
+      schema: ix.face/1
+      operation: activateLicense
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-activateLicense
+        requestId: r-activateLicense
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        active: true
+        tier: full
+        recognition: true
+        liveness: true
+        licenseId: IX-20261217-4F2A9C1E
+        customer: Example Customer
+        issuedAt: '2026-12-17'
+        expiry: '2030-12-31'
+        daysRemaining: 1475
+        sdks:
+        - face
+        - document
+        platforms:
+        - LINUX
+        - DOCKER
+        allowVM: false
+        allowDocker: true
+        maxInstances: 2
+        document:
+          level: 2
+          levelName: RECOGNITION_AUTHENTICITY
+          types:
+          - ID_CARD
+          - PASSPORT
+          - DRIVING_LICENSE
+          permissions:
+          - Doc.Common.Locate
+          - Doc.Common.DocumentType
+          - Doc.Recognition.OCR
+          - Doc.Recognition.MRZ
+          - Doc.Authenticity.Verify
+          - Doc.Quality.Glare
+          countries: all
+      error: null
+    note: Example token only. The signature bytes are not a license.
+- name: getMachineCode
+  pipeline: open
+  input: {}
+  result:
+    machineCode: string
+  cases:
+  - name: local
+    sdk: sdk.getMachineCode()
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getMachineCode
+      input: {}
+    response:
+      schema: ix.face/1
+      operation: getMachineCode
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getMachineCode
+        requestId: r-getMachineCode
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        machineCode: IXMC2.<base64url json>
+      error: null
+    note: On a device the JSON inside the code uses plat ANDROID or IOS and ids, not
+      a desktop fp.
+local:
+- name: getCapabilities
+  pipeline: open
+  input: {}
+  result:
+  - release
+  - platform
+  - pipelines
+  - operations
+  - capabilities
+  - limits
+  cases:
+  - name: local
+    sdk: sdk.getCapabilities()
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getCapabilities
+      input: {}
+    response:
+      schema: ix.face/1
+      operation: getCapabilities
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getCapabilities
+        requestId: r-getCapabilities
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        release: face.2.0.0
+        platform: android-arm64-v8a
+        pipelines:
+        - mobile.inspect.v1
+        - mobile.verify.v1
+        - mobile.pad.v1
+        operations:
+        - detectFaces
+        capabilities: []
+        limits:
+          maxFaces: 50
+      error: null
+    note: Lists are abbreviated to the pipeline that was opened.
+- name: describeCapability
+  pipeline: open
+  input:
+    id: string
+  result: capability
+  cases:
+  - name: detection
+    sdk: sdk.describeCapability("face.detection")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: describeCapability
+      input:
+        id: face.detection
+    response:
+      schema: ix.face/1
+      operation: describeCapability
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-describeCapability
+        requestId: r-describeCapability
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        id: face.detection
+        pipeline: mobile.inspect.v1
+      error: null
+- name: detectFaces
+  pipelines:
+  - mobile.inspect.v1
+  - mobile.capture.v1
+  input:
+    image: binary
+  options:
+    maxFaces: int
+    precision: float
+    filterThreshold: float
+    autoOrient: bool
+  fields:
+  - faces.boundingBox
+  result:
+    faces: []
+  cases:
+  - name: local
+    sdk: 'sdk.detectFaces(photoBytes, fields: ["faces.boundingBox"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: detectFaces
+      input:
+        image:
+          base64: iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR4nO3NMQ0AAAwDoPo33arYsQQMkB6LQCAQCAQCgUAg+BIMi1X0pjxKe0gAAAAASUVORK5CYII=
+      fields:
+      - faces.boundingBox
+    response:
+      schema: ix.face/1
+      operation: detectFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-detectFaces
+        requestId: r-detectFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        orientation: NORMAL
+        faces: []
+      error: null
+    note: Same bytes as the server blank fixture. Open mobile.inspect.v1 or mobile.capture.v1.
+  - name: capture
+    sdk: 'sdk.detectFaces(photoBytes, fields: ["faces.boundingBox"])'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: detectFaces
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.boundingBox
+    response:
+      schema: ix.face/1
+      operation: detectFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-detectFaces
+        requestId: r-detectFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.capture.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: "<pixels>"
+            "y": "<pixels>"
+            width: "<pixels>"
+            height: "<pixels>"
+          confidence: "<measured>"
+          rawScore: "<measured>"
+          filterScore: "<measured>"
+      error: null
+- name: getFaceLandmarks
+  pipeline: mobile.inspect.v1
+  input:
+    image: binary
+  result:
+    faces: []
+  cases:
+  - name: 29 points
+    sdk: sdk.getFaceLandmarks(photoBytes)
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: getFaceLandmarks
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.landmarks
+    response:
+      schema: ix.face/1
+      operation: getFaceLandmarks
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getFaceLandmarks
+        requestId: r-getFaceLandmarks
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: "<pixels>"
+            "y": "<pixels>"
+            width: "<pixels>"
+            height: "<pixels>"
+          confidence: "<measured>"
+          rawScore: "<measured>"
+          filterScore: "<measured>"
+          landmarks:
+            scheme: mobile.29
+            presence: "<measured>"
+            points:
+            - "<x,y>"
+      error: null
+    note: mobile.29 is the 29-point set. presence is the landmark-presence score.
+- name: estimateAge
+  pipeline: mobile.inspect.v1
+  input:
+    media: image
+  result:
+  - estimatedAgeYears
+  - usedFrames
+  cases:
+  - name: still
+    sdk: sdk.estimateAge(photoBytes)
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: estimateAge
+      input:
+        media:
+          image:
+            part: photo
+    response:
+      schema: ix.face/1
+      operation: estimateAge
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-estimateAge
+        requestId: r-estimateAge
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        orientation: NORMAL
+        estimatedAgeYears: "<years>"
+        usedFrames: 1
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: "<pixels>"
+            "y": "<pixels>"
+            width: "<pixels>"
+            height: "<pixels>"
+          confidence: "<measured>"
+          rawScore: "<measured>"
+          filterScore: "<measured>"
+      error: null
+- name: getFaceAttributes
+  pipeline: mobile.inspect.v1
+  input:
+    image: binary
+  fields:
+  - age
+  - gender
+  - ethnicity
+  - smile
+  - eyesOpen
+  - headwear
+  - glasses
+  - facialHair
+  - hairType
+  - hairColor
+  fieldsRequired: true
+  result:
+    faces:
+    - attributes
+  cases:
+  - name: smile
+    sdk: 'sdk.getFaceAttributes(photoBytes, fields: ["faces.attributes.smile"])'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: getFaceAttributes
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.attributes.smile
+    response:
+      schema: ix.face/1
+      operation: getFaceAttributes
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getFaceAttributes
+        requestId: r-getFaceAttributes
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: "<pixels>"
+            "y": "<pixels>"
+            width: "<pixels>"
+            height: "<pixels>"
+          confidence: "<measured>"
+          rawScore: "<measured>"
+          filterScore: "<measured>"
+          attributes:
+            smile:
+              value: "<true|false>"
+              score: "<measured>"
+      error: null
+    note: Age, gender, and ethnicity come from one network and are returned only when
+      named and the license allows them. eyesOpen gives value and openness per eye. headwear,
+      glasses, facialHair, hairType, and hairColor are heads of one network.
+- name: assessFaceQuality
+  pipeline: mobile.inspect.v1
+  input:
+    image: binary
+  result:
+    faces:
+    - quality
+  cases:
+  - name: still
+    sdk: sdk.assessFaceQuality(photoBytes)
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: assessFaceQuality
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.quality
+    response:
+      schema: ix.face/1
+      operation: assessFaceQuality
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-assessFaceQuality
+        requestId: r-assessFaceQuality
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: "<pixels>"
+            "y": "<pixels>"
+            width: "<pixels>"
+            height: "<pixels>"
+          confidence: "<measured>"
+          rawScore: "<measured>"
+          filterScore: "<measured>"
+          headPose:
+            yaw: "<degrees>"
+            pitch: "<degrees>"
+            roll: "<degrees>"
+          quality:
+            bestShot: "<measured>"
+            occludedZones: []
+      error: null
+    note: bestShot is the best-shot score. occludedZones lists covered zones, 0 to 23.
+  - name: one-measure
+    sdk: 'sdk.assessFaceQuality(photoBytes, fields: ["faces.quality.bestShot"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: assessFaceQuality
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.quality.bestShot
+    response:
+      schema: ix.face/1
+      operation: assessFaceQuality
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-assessFaceQuality
+        requestId: r-assessFaceQuality
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: 241.81
+            y: 105.63
+            width: 95.83
+            height: 128.07
+          confidence: 0.99894
+          rawScore: 0.99927
+          filterScore: 0.80336
+          quality:
+            bestShot: 0.945
+      error: null
+    note: Only the best-shot network runs. faces.headPose runs the head-angle network and faces.quality.occludedZones
+      the occlusion network.
+- name: estimateHeadPose
+  pipeline: mobile.inspect.v1
+  input:
+    image: binary
+  result:
+    faces:
+    - headPose
+  cases:
+  - name: still
+    sdk: sdk.estimateHeadPose(photoBytes)
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: estimateHeadPose
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.headPose
+    response:
+      schema: ix.face/1
+      operation: estimateHeadPose
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-estimateHeadPose
+        requestId: r-estimateHeadPose
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.inspect.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: "<pixels>"
+            "y": "<pixels>"
+            width: "<pixels>"
+            height: "<pixels>"
+          confidence: "<measured>"
+          rawScore: "<measured>"
+          filterScore: "<measured>"
+          headPose:
+            yaw: "<degrees>"
+            pitch: "<degrees>"
+            roll: "<degrees>"
+      error: null
+- name: extractFaceTemplate
+  pipeline: mobile.verify.v1
+  input:
+    subject: image
+  options:
+    role:
+    - probe
+    - enrollment
+    purpose: string
+  result:
+  - templateRef
+  - formatId
+  - modelRevision
+  - dimensions
+  cases:
+  - name: probe
+    sdk: 'sdk.extractFaceTemplate(photoBytes, role: "probe", purpose: "account.verification")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: extractFaceTemplate
+      input:
+        subject:
+          image:
+            part: photo
+      options:
+        role: probe
+        purpose: account.verification
+    response:
+      schema: ix.face/1
+      operation: extractFaceTemplate
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-extractFaceTemplate
+        requestId: r-extractFaceTemplate
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.verify.v1
+      result:
+        templateRef: tpl-m1
+        formatId: mobile.v5
+        modelRevision: mobile.v5
+        dimensions: 256
+        role: probe
+      error: null
+    note: This handle cannot be sent to a server3 compare.
+- name: compareFaces
+  pipeline: mobile.verify.v1
+  input:
+    probe: operand
+    reference: operand
+  options:
+    faceSelection: string
+    maxFaces: int
+  result:
+    similarityScore: score
+    probeFaceId: string
+    referenceFaceId: string
+    faces: list
+    pairs: list
+  cases:
+  - name: two images
+    sdk: sdk.compareFaces(probeBytes, referenceBytes)
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: compareFaces
+      input:
+        probe:
+          subject:
+            image:
+              part: selfie
+        reference:
+          subject:
+            image:
+              part: portrait
+    response:
+      schema: ix.face/1
+      operation: compareFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-compareFaces
+        requestId: r-compareFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.verify.v1
+      result:
+        similarityScore:
+          value: "<measured>"
+          scale: "<scale>"
+          direction: higher
+        probeFaceId: f1
+        referenceFaceId: f1
+        faces:
+          probe:
+          - faceId: f1
+            boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+            confidence: "<measured>"
+          reference:
+          - faceId: f1
+            boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+            confidence: "<measured>"
+        pairs:
+        - probeFaceId: f1
+          referenceFaceId: f1
+          similarityScore: {value: "<measured>", scale: mobile.v5, direction: higher}
+      error: null
+- name: verifyFace
+  pipeline: mobile.verify.v1
+  input:
+    probe: operand
+    reference: operand
+  options:
+    policy: string
+    threshold: float
+    faceSelection: string
+    maxFaces: int
+  result:
+  - decision
+  - similarityScore
+  - probeFaceId
+  - referenceFaceId
+  - faces
+  - pairs
+  cases:
+  - name: two images
+    sdk: 'sdk.verifyFace(selfieBytes, portraitBytes, policy: "verify.selfie.v1", fields:
+      ["decision"])'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: verifyFace
+      input:
+        probe:
+          subject:
+            image:
+              part: selfie
+        reference:
+          subject:
+            image:
+              part: portrait
+      options:
+        policy: verify.selfie.v1
+      fields:
+      - decision
+    response:
+      schema: ix.face/1
+      operation: verifyFace
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-verifyFace
+        requestId: r-verifyFace
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.verify.v1
+      result:
+        decision:
+          verdict: "<pass|fail|review>"
+          policy: verify.selfie.v1
+        probeFaceId: f1
+        referenceFaceId: f1
+        faces:
+          probe:
+          - faceId: f1
+            boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+            confidence: "<measured>"
+          reference:
+          - faceId: f1
+            boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+            confidence: "<measured>"
+        pairs:
+        - probeFaceId: f1
+          referenceFaceId: f1
+          similarityScore: {value: "<measured>", scale: mobile.v5, direction: higher}
+          verdict: "<pass|fail>"
+      error: null
+    note: The score is omitted because fields does not list it. The decision passes at a
+      similarity of 0.7 unless threshold sets another value.
+- name: detectPresentationAttack
+  pipeline: mobile.pad.v1
+  input:
+    subject: image
+  options:
+    policy: string
+    domain: string
+    faceSelection: string
+    maxFaces: int
+  result:
+    score: score
+    faceId: string
+    faces: list
+  cases:
+  - name: score
+    sdk: 'sdk.detectPresentationAttack(photoBytes, policy: "<policy>")'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: detectPresentationAttack
+      input:
+        subject:
+          image:
+            part: photo
+      options:
+        policy: "<policy>"
+      fields:
+      - score
+    response:
+      schema: ix.face/1
+      operation: detectPresentationAttack
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-detectPresentationAttack
+        requestId: r-detectPresentationAttack
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.pad.v1
+      result:
+        score:
+          value: "<measured>"
+          scale: "<scale>"
+          direction: higher
+        faceId: f1
+        faces:
+        - faceId: f1
+          boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+          confidence: "<measured>"
+          score: {value: "<measured>", scale: mobile.pad.v2, direction: higher}
+      error: null
+    note: Open mobile.pad.v1. The result is a score. domain desktop selects the bias for
+      webcam images.
+  - name: verdict rejected
+    sdk: 'sdk.detectPresentationAttack(photoBytes, fields: ["decision"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: detectPresentationAttack
+      input:
+        subject:
+          image:
+            part: photo
+      fields:
+      - decision
+    response:
+      schema: ix.face/1
+      operation: detectPresentationAttack
+      metadata:
+        status: "<negative>"
+        state: error
+        executionId: e-pad
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.pad.v1
+      result: null
+      error:
+        code: unsupported
+        message: mobile.pad.v1 returns a score only
+        path: "/fields/decision"
+        retryable: false
+- name: startSession
+  pipeline: mobile.capture.v1
+  input:
+    kind: capture
+    eventFields:
+    - string
+    trackMaxMissedFrames: int
+  result:
+  - sessionId
+  - state
+  - effectiveConfig
+  cases:
+  - name: capture
+    sdk: 'sdk.startSession(kind: "capture", eventFields: ["faces.boundingBox", "faces.attributes.gender",
+      "faces.attributes.smile", "faces.quality.bestShot"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: startSession
+      input:
+        kind: capture
+        eventFields:
+        - faces.boundingBox
+        - faces.attributes.gender
+        - faces.attributes.smile
+        - faces.quality.bestShot
+    response:
+      schema: ix.face/1
+      operation: startSession
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-startSession
+        requestId: r-startSession
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.capture.v1
+      result:
+        sessionId: sess-1
+        state: open
+        effectiveConfig:
+          kind: capture
+          eventFields:
+          - faces.boundingBox
+          - faces.attributes.gender
+          - faces.attributes.smile
+          - faces.quality.bestShot
+          trackMaxMissedFrames: 10
+          bestShot: true
+      error: null
+    note: Open mobile.capture.v1. There is no HTTP route on the device. eventFields defaults
+      to faces.boundingBox and faces.quality.bestShot, and each frame runs only the networks
+      they need. One session at a time; startSession replaces the previous one.
+- name: submitFrame
+  pipeline: mobile.capture.v1
+  input:
+    sessionId: string
+    frame:
+      frameSequence: int
+      timestampMs: int
+      image: binary
+  result:
+  - acceptedFrameSequence
+  - queueDepth
+  - faces
+  cases:
+  - name: frame
+    sdk: sdk.submitFrame(sessionId, frame)
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: submitFrame
+      input:
+        sessionId: sess-1
+        frame:
+          frameSequence: 1
+          timestampMs: 0
+          image:
+            part: photo
+    response:
+      schema: ix.face/1
+      operation: submitFrame
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-submitFrame
+        requestId: r-submitFrame
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.capture.v1
+      result:
+        acceptedFrameSequence: 1
+        queueDepth: 0
+        faces:
+        - trackId: track-1
+          boundingBox:
+            x: 241.81
+            y: 105.63
+            width: 95.83
+            height: 128.07
+          confidence: 0.99894
+          quality:
+            bestShot: 0.945
+          attributes:
+            gender:
+              value: male
+              score: 0.9272
+            smile:
+              value: false
+              score: 0.0001
+      error: null
+    note: Each face carries trackId, boundingBox, confidence, and the session's eventFields.
+      Native call is ix_face_session_push.
+- name: readSessionEvents
+  pipeline: mobile.capture.v1
+  input:
+    sessionId: string
+    afterEventSequence: int
+    limit: int
+  result:
+  - events
+  - nextEventSequence
+  - hasMore
+  - oldestEventSequence
+  - closed
+  cases:
+  - name: poll
+    sdk: 'sdk.readSessionEvents("sess-1", afterEventSequence: 0, limit: 8)'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: readSessionEvents
+      input:
+        sessionId: sess-1
+        afterEventSequence: 0
+        limit: 8
+    response:
+      schema: ix.face/1
+      operation: readSessionEvents
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-readSessionEvents
+        requestId: r-readSessionEvents
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.capture.v1
+      result:
+        events:
+        - eventSequence: 1
+          type: trackStarted
+          frameSequence: 1
+          trackId: track-1
+        - eventSequence: 2
+          type: frame
+          frameSequence: 1
+          timestampMs: 0
+          faces:
+          - trackId: track-1
+            boundingBox:
+              x: 241.81
+              y: 105.63
+              width: 95.83
+              height: 128.07
+            confidence: 0.99894
+            quality:
+              bestShot: 0.945
+            attributes:
+              gender:
+                value: male
+                score: 0.9272
+              smile:
+                value: false
+                score: 0.0001
+        nextEventSequence: 2
+        hasMore: false
+        oldestEventSequence: 1
+        closed: false
+      error: null
+    note: Event types are trackStarted, frame, trackEnded, and sessionFinished. Native call
+      is ix_face_session_poll.
+- name: finishSession
+  pipeline: mobile.capture.v1
+  input:
+    sessionId: string
+    drain: bool
+  result:
+  - sessionId
+  - state
+  - closing
+  - lastAcceptedFrameSequence
+  cases:
+  - name: drain
+    sdk: 'sdk.finishSession("sess-1", drain: true)'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: finishSession
+      input:
+        sessionId: sess-1
+        drain: true
+    response:
+      schema: ix.face/1
+      operation: finishSession
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-finishSession
+        requestId: r-finishSession
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.capture.v1
+      result:
+        sessionId: sess-1
+        state: closed
+        closing: true
+        lastAcceptedFrameSequence: 1
+      error: null
+- name: cancelSession
+  pipeline: mobile.capture.v1
+  input:
+    sessionId: string
+  result:
+    cancelled: bool
+  cases:
+  - name: cancel
+    sdk: sdk.cancelSession("sess-1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: cancelSession
+      input:
+        sessionId: sess-1
+    response:
+      schema: ix.face/1
+      operation: cancelSession
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-cancelSession
+        requestId: r-cancelSession
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.capture.v1
+      result:
+        cancelled: true
+        state: closed
+      error: null
+- name: getBestShot
+  pipeline: mobile.capture.v1
+  input:
+    sessionId: string
+    trackId: string
+  result:
+  - trackId
+  - bestFrameSequence
+  - boundingBox
+  - bestShot
+  - quality
+  - image
+  cases:
+  - name: track
+    sdk: sdk.getBestShot("sess-1", "track-1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getBestShot
+      input:
+        sessionId: sess-1
+        trackId: track-1
+    response:
+      schema: ix.face/1
+      operation: getBestShot
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getBestShot
+        requestId: r-getBestShot
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: mobile.capture.v1
+      result:
+        trackId: track-1
+        bestFrameSequence: 1
+        boundingBox:
+          x: 241.81
+          y: 105.63
+          width: 95.83
+          height: 128.07
+        bestShot: 0.945
+        quality:
+          bestShot: 0.945
+        image:
+          width: 225
+          height: 257
+      error: null
+    note: 'ix_face_best_shot with {"trackId": "track-1"} copies that face crop as RGB; without
+      a trackId it copies the whole frame with the session''s best score.'
+template:
+  format: mobile.v5
+  dimensions: 256
+  note: A mobile template cannot be compared with a server3 template.

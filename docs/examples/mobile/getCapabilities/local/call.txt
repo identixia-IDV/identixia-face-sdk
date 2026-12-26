@@ -1,0 +1,2 @@
+sdk: sdk.getCapabilities()
+note: Lists are abbreviated to the pipeline that was opened.

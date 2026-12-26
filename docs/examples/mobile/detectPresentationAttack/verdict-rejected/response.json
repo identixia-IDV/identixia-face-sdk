@@ -1,0 +1,19 @@
+{
+  "schema": "ix.face/1",
+  "operation": "detectPresentationAttack",
+  "metadata": {
+    "status": "<negative>",
+    "state": "error",
+    "executionId": "e-pad",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.pad.v1"
+  },
+  "result": null,
+  "error": {
+    "code": "unsupported",
+    "message": "mobile.pad.v1 returns a score only",
+    "path": "/fields/decision",
+    "retryable": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "ix.face/1",
+  "operation": "analyzeFaces",
+  "input": {
+    "image": {
+      "part": "photo"
+    }
+  },
+  "options": {
+    "maxFaces": 1
+  },
+  "fields": [
+    "faces.boundingBox",
+    "faces.quality"
+  ]
+}

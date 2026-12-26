@@ -1,0 +1,3 @@
+sdk: sdk.assessFaceQuality(photoBytes)
+http: POST /api/face/v1/faces/quality  Authorization: Bearer $FACE_TOKEN
+note: faces.quality, the default, runs every measure of the method. qualityMethod 1 returns bestShot, blurriness, over- and underexposure, eyesClosed per eye, occludedZones (0-23), and angles. qualityMethod 2 returns blur, brightness, and noise.

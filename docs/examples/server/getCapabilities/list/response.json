@@ -1,0 +1,37 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getCapabilities",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-getCapabilities",
+    "requestId": "r-getCapabilities",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.onboard.method3.v1"
+  },
+  "result": {
+    "release": "face.2.0.0",
+    "platform": "linux-x86_64",
+    "pipelines": [
+      "face.analyze.v1",
+      "face.identity.method3.v1",
+      "face.liveness.v1",
+      "face.liveness.temporal.v1",
+      "face.onboard.method3.v1"
+    ],
+    "operations": [
+      "detectFaces",
+      "verifyFace"
+    ],
+    "capabilities": [
+      {
+        "id": "face.detection"
+      }
+    ],
+    "limits": {
+      "maxFaces": 50
+    }
+  },
+  "error": null
+}

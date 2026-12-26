@@ -1,0 +1,2 @@
+sdk: sdk.getGalleryStatus("visitors")
+http: POST /api/face/v1/galleries/status  Authorization: Bearer $FACE_TOKEN

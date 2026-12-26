@@ -1,0 +1,7 @@
+{
+  "schema": "ix.face/1",
+  "operation": "activateLicense",
+  "input": {
+    "license": "IX2.<payload>.<sig>"
+  }
+}

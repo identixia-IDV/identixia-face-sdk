@@ -1,0 +1,219 @@
+schema: ix.face/1
+release: face.2.0.0
+rule: >
+  A pipeline is a commercial product. ix_face_create opens that product.
+  metadata.pipeline copies the id. The service in frameworks/server.md
+  opens every product in the licensed tier, each in its own context, and
+  routes an HTTP operation to the product that owns it. A different method
+  is a different product id, installed beside the others. A recognition
+  template matches only inside its own product. /api/face/v1 is the HTTP
+  contract. Every listed pipeline is a commercial product.
+
+service:
+  apiPort: 9470
+  healthPort: 9471
+  modelRoot: /opt/identixia/facesdk/models
+  licenseRef: host-default
+  threads: 2
+  device: cpu
+  recognitionMethod: 3
+  tiers:
+    recognition: [face.analyze.v1, face.identity.method3.v1]
+    liveness: [face.liveness.v1, face.liveness.temporal.v1]
+    recognition+liveness: [face.analyze.v1, face.identity.method3.v1, face.liveness.v1, face.liveness.temporal.v1, face.onboard.method3.v1]
+    full: [face.analyze.v1, face.identity.method3.v1, face.liveness.v1, face.liveness.temporal.v1, face.onboard.method3.v1]
+  substitute: >
+    FACE_RECOGNITION_METHOD 1 or 2 replaces method3 in the identity
+    and onboard ids. Detection 2 and 3 and attributes method 1 are the other
+    inspection products below. The request options poseMethod, qualityMethod,
+    and attributeMethod pick a method for one call.
+
+pipelines:
+  - id: face.analyze.v1
+    tier: [recognition, recognition+liveness, full]
+    product: inspection
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
+      attributes: {method: 2, graph: separate, source: attributes/appearance/method2, fields: [glasses, facialHair, hairColor, hairType, headwear]}
+      smile: {source: attributes/emotion, class: happiness}
+      quality:
+        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
+        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+      pose:
+        - {method: 1, default: true, source: quality/method1/head_angles.onnx}
+        - {method: 2, source: quality/method2/head_pose.onnx}
+      age: server
+    operations: [detectFaces, analyzeFaces, getFaceLandmarks, estimateHeadPose, assessFaceQuality, getFaceAttributes, estimateAge, cropFace]
+    run: analyzeFaces returns every field the caller names
+
+  - id: face.analyze.detect2.v1
+    tier: [recognition, recognition+liveness, full]
+    product: inspection
+    methods:
+      detection: {method: 2, source: face_detection/method2, precision: face_detection/method2/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
+      attributes: {method: 2, graph: separate, source: attributes/appearance/method2, fields: [glasses, facialHair, hairColor, hairType, headwear]}
+      smile: {source: attributes/emotion, class: happiness}
+      quality:
+        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
+        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+      pose:
+        - {method: 1, default: true, source: quality/method1/head_angles.onnx}
+        - {method: 2, source: quality/method2/head_pose.onnx}
+      age: server
+    operations: [detectFaces, analyzeFaces, getFaceLandmarks, estimateHeadPose, assessFaceQuality, getFaceAttributes, estimateAge, cropFace]
+
+  - id: face.analyze.detect3.v1
+    tier: [recognition, recognition+liveness, full]
+    product: inspection
+    methods:
+      detection: {method: 3, source: face_detection/method3, precision: face_detection/method3/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
+      attributes: {method: 2, graph: separate, source: attributes/appearance/method2, fields: [glasses, facialHair, hairColor, hairType, headwear]}
+      smile: {source: attributes/emotion, class: happiness}
+      quality:
+        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
+        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+      pose:
+        - {method: 1, default: true, source: quality/method1/head_angles.onnx}
+        - {method: 2, source: quality/method2/head_pose.onnx}
+      age: server
+    operations: [detectFaces, analyzeFaces, getFaceLandmarks, estimateHeadPose, assessFaceQuality, getFaceAttributes, estimateAge, cropFace]
+
+  - id: face.analyze.attributes1.v1
+    tier: [recognition, recognition+liveness, full]
+    product: inspection
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}
+      attributes: {method: 1, graph: shared, source: attributes/appearance/method1}
+      smile: {source: attributes/emotion, class: happiness}
+      quality:
+        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
+        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+      pose: {method: 1, source: quality/method1/head_angles.onnx}
+      age: server
+    operations: [detectFaces, analyzeFaces, getFaceLandmarks, estimateHeadPose, assessFaceQuality, getFaceAttributes, estimateAge, cropFace]
+
+  - id: face.identity.method1.v1
+    tier: [recognition, recognition+liveness, full]
+    product: identity
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
+      quality: {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+      recognition: {method: 1, source: recognition/method1, files: [align.onnx, model.onnx, matcher.bin], align: 112, normalization: "(x-127.5)/128", template: {formatId: server1.identify.v1, revision: server1.r1, dimensions: 256, scale: server1.curve.1}}
+    operations: [detectFaces, assessFaceQuality, extractFaceTemplate, compareFaces, verifyFace, searchFaces, identifyFace, enrollFace, createGallery, listEnrollments, removeEnrollment, buildGalleryIndex, publishGalleryIndex, getGalleryStatus, deleteGallery]
+    flows:
+      verify: [detectFaces, assessFaceQuality, verifyFace]
+      identify: [detectFaces, searchFaces, identifyFace]
+      enroll: [detectFaces, assessFaceQuality, extractFaceTemplate, enrollFace, buildGalleryIndex, publishGalleryIndex]
+    policy: verify.selfie.v1
+
+  - id: face.identity.method2.v1
+    tier: [recognition, recognition+liveness, full]
+    product: identity
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
+      quality: {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+      recognition: {method: 2, source: recognition/method2, files: [align.onnx, model.onnx, matcher.bin], align: 196, normalization: ImageNet, template: {formatId: server2.identify.v1, revision: server2.r1, dimensions: 384, scale: server2.curve.1}}
+    operations: [detectFaces, assessFaceQuality, extractFaceTemplate, compareFaces, verifyFace, searchFaces, identifyFace, enrollFace, createGallery, listEnrollments, removeEnrollment, buildGalleryIndex, publishGalleryIndex, getGalleryStatus, deleteGallery]
+    flows:
+      verify: [detectFaces, assessFaceQuality, verifyFace]
+      identify: [detectFaces, searchFaces, identifyFace]
+      enroll: [detectFaces, assessFaceQuality, extractFaceTemplate, enrollFace, buildGalleryIndex, publishGalleryIndex]
+    policy: verify.selfie.v1
+
+  - id: face.identity.method3.v1
+    tier: [recognition, recognition+liveness, full]
+    product: identity
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
+      quality: {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+      recognition: {method: 3, source: recognition/method3, files: [align.onnx, model.onnx, matcher.bin], align: 196, normalization: "(x-127.5)/128", template: {formatId: server3.identify.v1, revision: server3.r1, dimensions: 512, scale: server3.curve.1}}
+    operations: [detectFaces, assessFaceQuality, extractFaceTemplate, compareFaces, verifyFace, searchFaces, identifyFace, enrollFace, createGallery, listEnrollments, removeEnrollment, buildGalleryIndex, publishGalleryIndex, getGalleryStatus, deleteGallery]
+    flows:
+      verify: [detectFaces, assessFaceQuality, verifyFace]
+      identify: [detectFaces, searchFaces, identifyFace]
+      enroll: [detectFaces, assessFaceQuality, extractFaceTemplate, enrollFace, buildGalleryIndex, publishGalleryIndex]
+    policy: verify.selfie.v1
+
+  - id: face.liveness.v1
+    tier: [liveness, recognition+liveness, full]
+    product: passive liveness
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      pad: still
+      deepfake: {score: deepfake, direction: higher}
+      quality:
+        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
+        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+      pose:
+        - {method: 1, default: true, source: quality/method1/head_angles.onnx}
+        - {method: 2, source: quality/method2/head_pose.onnx}
+    operations: [detectFaces, detectPresentationAttack, detectDeepfake, assessFaceQuality, estimateHeadPose, assessLiveness]
+    flows:
+      still: [detectPresentationAttack, detectDeepfake, assessFaceQuality, estimateHeadPose, assessLiveness]
+    returns: [pad, deepfake, quality, pose, liveness]
+
+  - id: face.liveness.temporal.v1
+    tier: [liveness, recognition+liveness, full]
+    product: temporal liveness
+    media: five ordered frames
+    operations: [assessLiveness]
+    run: assessLiveness on frames 1 through 5, in order
+
+  - id: face.onboard.method1.v1
+    tier: [recognition+liveness, full]
+    product: kyc
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      recognition: {method: 1, template: {formatId: server1.identify.v1, revision: server1.r1, dimensions: 256, scale: server1.curve.1}}
+      quality: {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
+      deepfake: {score: deepfake, direction: higher}
+      pad: still
+    operations: [detectPresentationAttack, detectDeepfake, assessFaceQuality, verifyFace, runWorkflow]
+    steps:
+      - {operation: detectPresentationAttack, fields: [decision, score]}
+      - {operation: detectDeepfake, fields: [decision, score]}
+      - {operation: assessFaceQuality, fields: [faces.quality]}
+      - {operation: verifyFace, purpose: account.verification, options: {policy: verify.selfie.v1}, fields: [decision]}
+    returns: [pad, deepfake, quality, decision]
+
+  - id: face.onboard.method2.v1
+    tier: [recognition+liveness, full]
+    product: kyc
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      recognition: {method: 2, template: {formatId: server2.identify.v1, revision: server2.r1, dimensions: 384, scale: server2.curve.1}}
+      quality: {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
+      deepfake: {score: deepfake, direction: higher}
+      pad: still
+    operations: [detectPresentationAttack, detectDeepfake, assessFaceQuality, verifyFace, runWorkflow]
+    steps:
+      - {operation: detectPresentationAttack, fields: [decision, score]}
+      - {operation: detectDeepfake, fields: [decision, score]}
+      - {operation: assessFaceQuality, fields: [faces.quality]}
+      - {operation: verifyFace, purpose: account.verification, options: {policy: verify.selfie.v1}, fields: [decision]}
+    returns: [pad, deepfake, quality, decision]
+
+  - id: face.onboard.method3.v1
+    tier: [recognition+liveness, full]
+    product: kyc
+    methods:
+      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      recognition: {method: 3, template: {formatId: server3.identify.v1, revision: server3.r1, dimensions: 512, scale: server3.curve.1}}
+      quality: {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
+      deepfake: {score: deepfake, direction: higher}
+      pad: still
+    operations: [detectPresentationAttack, detectDeepfake, assessFaceQuality, verifyFace, runWorkflow]
+    steps:
+      - {operation: detectPresentationAttack, fields: [decision, score]}
+      - {operation: detectDeepfake, fields: [decision, score]}
+      - {operation: assessFaceQuality, fields: [faces.quality]}
+      - {operation: verifyFace, purpose: account.verification, options: {policy: verify.selfie.v1}, fields: [decision]}
+    returns: [pad, deepfake, quality, decision]
+

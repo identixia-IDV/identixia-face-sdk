@@ -1,0 +1,12 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getFaceAttributes",
+  "input": {
+    "image": {
+      "part": "photo"
+    }
+  },
+  "fields": [
+    "faces.attributes.smile"
+  ]
+}

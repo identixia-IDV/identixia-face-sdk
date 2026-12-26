@@ -1,0 +1,2 @@
+sdk: sdk.compareFaces(probeBytes, referenceBytes)
+http: POST /api/face/v1/faces/compare  Authorization: Bearer $FACE_TOKEN

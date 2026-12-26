@@ -1,0 +1,13 @@
+{
+  "schema": "ix.face/1",
+  "operation": "startSession",
+  "input": {
+    "kind": "capture",
+    "eventFields": [
+      "faces.attributes.age",
+      "faces.attributes.gender",
+      "faces.quality.bestShot",
+      "faces.headPose"
+    ]
+  }
+}

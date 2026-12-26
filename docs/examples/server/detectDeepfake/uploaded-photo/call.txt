@@ -1,0 +1,3 @@
+sdk: sdk.detectDeepfake(photoBytes, policy: "deepfake.v1")
+http: POST /api/face/v1/liveness/deepfake  Authorization: Bearer $FACE_TOKEN
+note: score is the face model score. The whole-frame model runs only for camera input, because it flags most photos that are not direct camera captures.

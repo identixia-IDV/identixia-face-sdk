@@ -1,0 +1,7 @@
+{
+  "schema": "ix.face/1",
+  "operation": "validateWorkflow",
+  "input": {
+    "pipeline": "face.onboard.method3.v1"
+  }
+}

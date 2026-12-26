@@ -1,0 +1,15 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getFaceAttributes",
+  "input": {
+    "image": {
+      "part": "photo"
+    }
+  },
+  "fields": [
+    "faces.attributes.age",
+    "faces.attributes.gender",
+    "faces.attributes.ethnicity",
+    "faces.attributes.smile"
+  ]
+}

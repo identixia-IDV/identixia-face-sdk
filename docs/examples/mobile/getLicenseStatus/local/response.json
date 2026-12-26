@@ -1,0 +1,54 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getLicenseStatus",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-getLicenseStatus",
+    "requestId": "r-getLicenseStatus",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.inspect.v1"
+  },
+  "result": {
+    "active": true,
+    "tier": "full",
+    "recognition": true,
+    "liveness": true,
+    "licenseId": "IX-20261217-4F2A9C1E",
+    "customer": "Example Customer",
+    "issuedAt": "2026-12-17",
+    "expiry": "2030-12-31",
+    "daysRemaining": 1475,
+    "sdks": [
+      "face",
+      "document"
+    ],
+    "platforms": [
+      "LINUX",
+      "DOCKER"
+    ],
+    "allowVM": false,
+    "allowDocker": true,
+    "maxInstances": 2,
+    "document": {
+      "level": 2,
+      "levelName": "RECOGNITION_AUTHENTICITY",
+      "types": [
+        "ID_CARD",
+        "PASSPORT",
+        "DRIVING_LICENSE"
+      ],
+      "permissions": [
+        "Doc.Common.Locate",
+        "Doc.Common.DocumentType",
+        "Doc.Recognition.OCR",
+        "Doc.Recognition.MRZ",
+        "Doc.Authenticity.Verify",
+        "Doc.Quality.Glare"
+      ],
+      "countries": "all"
+    }
+  },
+  "error": null
+}

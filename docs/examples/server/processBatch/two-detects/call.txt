@@ -1,0 +1,2 @@
+sdk: sdk.processBatch([itemA, itemB])
+http: POST /api/face/v1/batches/process  Authorization: Bearer $FACE_TOKEN

@@ -1,0 +1,2 @@
+sdk: sdk.detectPresentationAttack(photoBytes, policy: "<policy>")
+note: Open mobile.pad.v1. The result is a score. domain desktop selects the bias for webcam images.

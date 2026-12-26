@@ -1,0 +1,2 @@
+sdk: sdk.getLicenseStatus()
+note: A license that was rejected or has run out. reason is not_activated, malformed, invalid_signature, wrong_device, sdk_not_licensed, platform_denied, docker_denied, vm_denied, expired, or instance_limit.

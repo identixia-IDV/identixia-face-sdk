@@ -1,0 +1,2 @@
+sdk: sdk.enrollFace("visitors", "person-1", "tpl-1", portraitBytes, expectedRevision: "r1", idempotencyKey: "enroll-tpl-1")
+http: POST /api/face/v1/galleries/enroll  Authorization: Bearer $FACE_TOKEN

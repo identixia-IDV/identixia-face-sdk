@@ -1,0 +1,3 @@
+sdk: sdk.analyzeFaces(photoBytes, fields: ["faces.estimatedAgeYears", "faces.attributes.gender"])
+http: POST /api/face/v1/faces/analyze  Authorization: Bearer $FACE_TOKEN
+note: This case runs detection, the age model, and the gender model. Glasses, emotion, ethnicity, and the other attributes do not run.

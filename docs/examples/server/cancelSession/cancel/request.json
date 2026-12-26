@@ -1,0 +1,7 @@
+{
+  "schema": "ix.face/1",
+  "operation": "cancelSession",
+  "input": {
+    "sessionId": "sess-1"
+  }
+}

@@ -1,0 +1,2 @@
+sdk: sdk.publishGalleryIndex("visitors", expectedRevision: "r2", jobId: "job-idx", idempotencyKey: "publish-r2")
+http: POST /api/face/v1/galleries/publish-index  Authorization: Bearer $FACE_TOKEN

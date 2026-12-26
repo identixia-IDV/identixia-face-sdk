@@ -1,0 +1,2 @@
+sdk: sdk.validateWorkflow("face.onboard.method3.v1")
+http: POST /api/face/v1/workflows/validate  Authorization: Bearer $FACE_TOKEN

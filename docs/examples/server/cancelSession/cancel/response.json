@@ -1,0 +1,17 @@
+{
+  "schema": "ix.face/1",
+  "operation": "cancelSession",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-cancelSession",
+    "requestId": "r-cancelSession",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.analyze.v1"
+  },
+  "result": {
+    "cancelled": true
+  },
+  "error": null
+}

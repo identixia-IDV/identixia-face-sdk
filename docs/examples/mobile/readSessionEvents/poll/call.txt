@@ -1,0 +1,2 @@
+sdk: sdk.readSessionEvents("sess-1", afterEventSequence: 0, limit: 8)
+note: Event types are trackStarted, frame, trackEnded, and sessionFinished. Native call is ix_face_session_poll.

@@ -1,0 +1,30 @@
+{
+  "schema": "ix.face/1",
+  "operation": "analyzeFaces",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-analyzeFaces",
+    "requestId": "r-analyzeFaces",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.analyze.v1"
+  },
+  "result": {
+    "orientation": "NORMAL",
+    "faces": [
+      {
+        "faceId": "f1",
+        "estimatedAgeYears": 21.8,
+        "attributes": {
+          "gender": {
+            "value": "male",
+            "score": 0.979
+          }
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "error": null
+}

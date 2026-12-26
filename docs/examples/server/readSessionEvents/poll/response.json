@@ -1,0 +1,62 @@
+{
+  "schema": "ix.face/1",
+  "operation": "readSessionEvents",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-readSessionEvents",
+    "requestId": "r-readSessionEvents",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.analyze.v1"
+  },
+  "result": {
+    "events": [
+      {
+        "eventSequence": 1,
+        "type": "trackStarted",
+        "frameSequence": 1,
+        "trackId": "track-1"
+      },
+      {
+        "eventSequence": 2,
+        "type": "frame",
+        "frameSequence": 1,
+        "timestampMs": 0,
+        "faces": [
+          {
+            "trackId": "track-1",
+            "boundingBox": {
+              "x": 243.34,
+              "y": 99.94,
+              "width": 97.48,
+              "height": 134.19
+            },
+            "confidence": 0.99931,
+            "headPose": {
+              "yaw": -4.08,
+              "pitch": 6.98,
+              "roll": 0.57
+            },
+            "quality": {
+              "method": 1,
+              "bestShot": 0.9459
+            },
+            "attributes": {
+              "age": 21.8,
+              "gender": {
+                "value": "male",
+                "score": 0.979
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "nextEventSequence": 2,
+    "hasMore": false,
+    "oldestEventSequence": 1,
+    "closed": false
+  },
+  "error": null
+}

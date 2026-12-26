@@ -1,0 +1,20 @@
+{
+  "schema": "ix.face/1",
+  "operation": "warmUp",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-warmUp",
+    "requestId": "r-warmUp",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.onboard.method3.v1"
+  },
+  "result": {
+    "loaded": [
+      "face.detection"
+    ],
+    "reused": []
+  },
+  "error": null
+}

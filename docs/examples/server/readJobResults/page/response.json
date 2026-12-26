@@ -1,0 +1,26 @@
+{
+  "schema": "ix.face/1",
+  "operation": "readJobResults",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-readJobResults",
+    "requestId": "r-readJobResults",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.onboard.method3.v1"
+  },
+  "result": {
+    "items": [
+      {
+        "decision": {
+          "verdict": "<pass|fail|review>",
+          "policy": "<policy>"
+        }
+      }
+    ],
+    "complete": true,
+    "nextCursor": null
+  },
+  "error": null
+}

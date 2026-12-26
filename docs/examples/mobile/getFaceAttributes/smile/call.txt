@@ -1,0 +1,2 @@
+sdk: sdk.getFaceAttributes(photoBytes, fields: ["faces.attributes.smile"])
+note: Age, gender, and ethnicity come from one network and are returned only when named and the license allows them. eyesOpen gives value and openness per eye. headwear, glasses, facialHair, hairType, and hairColor are heads of one network.

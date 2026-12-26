@@ -1,0 +1,3 @@
+sdk: sdk.finishSession("sess-1")
+http: POST /api/face/execute  Authorization: Bearer $FACE_TOKEN
+note: Ends every open track and adds sessionFinished. Events and best shots stay readable until cancelSession.

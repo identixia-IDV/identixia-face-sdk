@@ -1,0 +1,2 @@
+sdk: sdk.removeEnrollment("visitors", "tpl-1", expectedRevision: "r2", idempotencyKey: "remove-tpl-1")
+http: POST /api/face/v1/galleries/remove-enrollment  Authorization: Bearer $FACE_TOKEN

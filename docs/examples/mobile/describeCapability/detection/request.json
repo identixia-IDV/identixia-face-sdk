@@ -1,0 +1,7 @@
+{
+  "schema": "ix.face/1",
+  "operation": "describeCapability",
+  "input": {
+    "id": "face.detection"
+  }
+}

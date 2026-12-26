@@ -1,0 +1,52 @@
+{
+  "schema": "ix.face/1",
+  "operation": "searchFaces",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-searchFaces",
+    "requestId": "r-searchFaces",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.identity.method3.v1"
+  },
+  "result": {
+    "revision": "r2",
+    "candidates": [
+      {
+        "subjectId": "person-1",
+        "templateId": "tpl-1",
+        "similarityScore": {
+          "value": "<measured>",
+          "scale": "server3.curve.1",
+          "direction": "higher"
+        }
+      }
+    ],
+    "probeFaceId": "f1",
+    "faces": [
+      {
+        "faceId": "f1",
+        "boundingBox": {
+          "x": "<measured>",
+          "y": "<measured>",
+          "width": "<measured>",
+          "height": "<measured>"
+        },
+        "confidence": "<measured>",
+        "candidates": [
+          {
+            "subjectId": "person-1",
+            "templateId": "tpl-1",
+            "similarityScore": {
+              "value": "<measured>",
+              "scale": "server3.curve.1",
+              "direction": "higher"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "error": null
+}

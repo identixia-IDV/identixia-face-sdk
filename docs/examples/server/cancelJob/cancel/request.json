@@ -1,0 +1,7 @@
+{
+  "schema": "ix.face/1",
+  "operation": "cancelJob",
+  "input": {
+    "jobId": "job-1"
+  }
+}

@@ -1,0 +1,2 @@
+sdk: sdk.getMachineCode()
+note: On a device the JSON inside the code uses plat ANDROID or IOS and ids, not a desktop fp.

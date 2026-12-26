@@ -1,0 +1,3 @@
+sdk: sdk.assessLiveness(frames, policy: "temporal.v1")
+http: POST /api/face/v1/liveness/assess  Authorization: Bearer $FACE_TOKEN
+note: Open face.liveness.temporal.v1. Exactly five ordered frames.

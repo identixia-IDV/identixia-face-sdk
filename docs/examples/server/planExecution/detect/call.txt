@@ -1,0 +1,2 @@
+sdk: sdk.planExecution(detectRequest)
+http: POST /api/face/v1/plans/preview  Authorization: Bearer $FACE_TOKEN

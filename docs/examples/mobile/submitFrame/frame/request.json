@@ -1,0 +1,14 @@
+{
+  "schema": "ix.face/1",
+  "operation": "submitFrame",
+  "input": {
+    "sessionId": "sess-1",
+    "frame": {
+      "frameSequence": 1,
+      "timestampMs": 0,
+      "image": {
+        "part": "photo"
+      }
+    }
+  }
+}

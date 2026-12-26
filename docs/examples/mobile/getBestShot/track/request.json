@@ -1,0 +1,8 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getBestShot",
+  "input": {
+    "sessionId": "sess-1",
+    "trackId": "track-1"
+  }
+}

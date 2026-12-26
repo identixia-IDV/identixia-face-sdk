@@ -1,0 +1,2 @@
+sdk: sdk.releaseReference("tpl-1")
+http: POST /api/face/v1/references/release  Authorization: Bearer $FACE_TOKEN

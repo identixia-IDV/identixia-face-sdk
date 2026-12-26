@@ -1,0 +1,3 @@
+sdk: sdk.cancelSession("sess-1")
+http: POST /api/face/execute  Authorization: Bearer $FACE_TOKEN
+note: Drops the session and its events.

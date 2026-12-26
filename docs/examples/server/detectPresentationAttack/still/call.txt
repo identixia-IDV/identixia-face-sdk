@@ -1,0 +1,2 @@
+sdk: sdk.detectPresentationAttack(photoBytes, policy: "<policy>")
+http: POST /api/face/v1/liveness/pad  Authorization: Bearer $FACE_TOKEN

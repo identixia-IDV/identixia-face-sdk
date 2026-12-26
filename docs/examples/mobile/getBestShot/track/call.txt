@@ -1,0 +1,2 @@
+sdk: sdk.getBestShot("sess-1", "track-1")
+note: ix_face_best_shot with {"trackId": "track-1"} copies that face crop as RGB; without a trackId it copies the whole frame with the session's best score.

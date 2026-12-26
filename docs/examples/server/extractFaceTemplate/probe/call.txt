@@ -1,0 +1,3 @@
+sdk: sdk.extractFaceTemplate(photoBytes, role: "probe", purpose: "account.verification")
+http: POST /api/face/v1/templates/extract  Authorization: Bearer $FACE_TOKEN
+note: templateRef is a handle in this process. It is not a portable template file.

@@ -1,0 +1,43 @@
+{
+  "schema": "ix.face/1",
+  "operation": "submitFrame",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-submitFrame",
+    "requestId": "r-submitFrame",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.capture.v1"
+  },
+  "result": {
+    "acceptedFrameSequence": 1,
+    "queueDepth": 0,
+    "faces": [
+      {
+        "trackId": "track-1",
+        "boundingBox": {
+          "x": 241.81,
+          "y": 105.63,
+          "width": 95.83,
+          "height": 128.07
+        },
+        "confidence": 0.99894,
+        "quality": {
+          "bestShot": 0.945
+        },
+        "attributes": {
+          "gender": {
+            "value": "male",
+            "score": 0.9272
+          },
+          "smile": {
+            "value": false,
+            "score": 0.0001
+          }
+        }
+      }
+    ]
+  },
+  "error": null
+}

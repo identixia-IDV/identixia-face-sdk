@@ -1,0 +1,10 @@
+{
+  "schema": "ix.face/1",
+  "operation": "createGallery",
+  "input": {
+    "galleryId": "visitors",
+    "formatId": "server3.identify.v1",
+    "modelRevision": "server3.r1"
+  },
+  "idempotencyKey": "create-visitors"
+}

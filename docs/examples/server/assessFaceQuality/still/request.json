@@ -1,0 +1,12 @@
+{
+  "schema": "ix.face/1",
+  "operation": "assessFaceQuality",
+  "input": {
+    "image": {
+      "part": "photo"
+    }
+  },
+  "fields": [
+    "faces.quality"
+  ]
+}

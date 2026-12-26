@@ -1,0 +1,11 @@
+{
+  "schema": "ix.face/1",
+  "operation": "estimateAge",
+  "input": {
+    "media": {
+      "image": {
+        "part": "photo"
+      }
+    }
+  }
+}

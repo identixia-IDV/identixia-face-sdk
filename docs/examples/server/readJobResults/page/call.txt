@@ -1,0 +1,2 @@
+sdk: sdk.readJobResults("job-1", limit: 20)
+http: POST /api/face/v1/jobs/results  Authorization: Bearer $FACE_TOKEN

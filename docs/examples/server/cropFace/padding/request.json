@@ -1,0 +1,16 @@
+{
+  "schema": "ix.face/1",
+  "operation": "cropFace",
+  "input": {
+    "subject": {
+      "image": {
+        "part": "photo"
+      }
+    }
+  },
+  "options": {
+    "crop": {
+      "padding": 0.2
+    }
+  }
+}

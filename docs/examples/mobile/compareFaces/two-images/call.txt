@@ -1,0 +1,1 @@
+sdk: sdk.compareFaces(probeBytes, referenceBytes)

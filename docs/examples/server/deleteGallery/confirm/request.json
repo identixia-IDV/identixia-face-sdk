@@ -1,0 +1,10 @@
+{
+  "schema": "ix.face/1",
+  "operation": "deleteGallery",
+  "input": {
+    "galleryId": "visitors",
+    "expectedRevision": "r2",
+    "confirmId": "visitors"
+  },
+  "idempotencyKey": "delete-visitors"
+}

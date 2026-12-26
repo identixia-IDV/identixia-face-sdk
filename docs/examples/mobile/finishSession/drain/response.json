@@ -1,0 +1,20 @@
+{
+  "schema": "ix.face/1",
+  "operation": "finishSession",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-finishSession",
+    "requestId": "r-finishSession",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.capture.v1"
+  },
+  "result": {
+    "sessionId": "sess-1",
+    "state": "closed",
+    "closing": true,
+    "lastAcceptedFrameSequence": 1
+  },
+  "error": null
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "ix.face/1",
+  "operation": "detectDeepfake",
+  "input": {
+    "subject": {
+      "image": {
+        "part": "photo"
+      }
+    }
+  },
+  "options": {
+    "policy": "deepfake.v1"
+  }
+}

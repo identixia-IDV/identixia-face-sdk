@@ -1,0 +1,11 @@
+{
+  "schema": "ix.face/1",
+  "operation": "buildGalleryIndex",
+  "input": {
+    "galleryId": "visitors",
+    "expectedRevision": "r2",
+    "sourceRef": "visitors",
+    "formatId": "server3.identify.v1"
+  },
+  "idempotencyKey": "build-r2"
+}

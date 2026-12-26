@@ -1,0 +1,43 @@
+{
+  "schema": "ix.face/1",
+  "operation": "assessLiveness",
+  "input": {
+    "media": {
+      "frames": [
+        {
+          "frameSequence": 1,
+          "image": {
+            "part": "frame1"
+          }
+        },
+        {
+          "frameSequence": 2,
+          "image": {
+            "part": "frame2"
+          }
+        },
+        {
+          "frameSequence": 3,
+          "image": {
+            "part": "frame3"
+          }
+        },
+        {
+          "frameSequence": 4,
+          "image": {
+            "part": "frame4"
+          }
+        },
+        {
+          "frameSequence": 5,
+          "image": {
+            "part": "frame5"
+          }
+        }
+      ]
+    }
+  },
+  "options": {
+    "policy": "<policy>"
+  }
+}

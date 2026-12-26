@@ -1,0 +1,17 @@
+{
+  "schema": "ix.face/1",
+  "operation": "assessLiveness",
+  "input": {
+    "media": {
+      "image": {
+        "part": "photo"
+      }
+    }
+  },
+  "options": {
+    "policy": "<policy>"
+  },
+  "execution": {
+    "mode": "sync"
+  }
+}

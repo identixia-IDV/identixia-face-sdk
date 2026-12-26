@@ -1,0 +1,2 @@
+sdk: sdk.searchFaces(probeBytes, galleryId: "visitors", topK: 5)
+http: POST /api/face/v1/faces/search  Authorization: Bearer $FACE_TOKEN

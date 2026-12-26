@@ -1,0 +1,18 @@
+{
+  "schema": "ix.face/1",
+  "operation": "assessLiveness",
+  "metadata": {
+    "status": 0,
+    "state": "accepted",
+    "executionId": "e-assessLiveness",
+    "requestId": "r-assessLiveness",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.liveness.v1"
+  },
+  "result": {
+    "jobId": "job-1",
+    "state": "queued"
+  },
+  "error": null
+}

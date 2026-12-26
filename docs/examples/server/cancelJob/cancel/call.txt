@@ -1,0 +1,2 @@
+sdk: sdk.cancelJob("job-1")
+http: POST /api/face/v1/jobs/cancel  Authorization: Bearer $FACE_TOKEN

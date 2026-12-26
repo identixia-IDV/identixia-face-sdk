@@ -1,0 +1,3 @@
+sdk: sdk.analyzeFaces(photoBytes, fields: ["faces.boundingBox", "faces.quality"])
+http: POST /api/face/v1/faces/analyze  Authorization: Bearer $FACE_TOKEN
+note: fields is required. Unknown paths are rejected before inference. This case runs detection and quality method 1, the default. qualityMethod 2 returns blur, brightness, and noise. Age and gender run only when those fields are named.

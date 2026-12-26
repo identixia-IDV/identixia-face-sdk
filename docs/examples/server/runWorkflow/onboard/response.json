@@ -1,0 +1,40 @@
+{
+  "schema": "ix.face/1",
+  "operation": "runWorkflow",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-runWorkflow",
+    "requestId": "r-runWorkflow",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.onboard.method3.v1"
+  },
+  "result": {
+    "pad": {
+      "decision": {
+        "verdict": "<pass|fail|review>",
+        "policy": "<policy>"
+      },
+      "score": {
+        "value": "<measured>",
+        "scale": "<scale>",
+        "direction": "higher"
+      }
+    },
+    "deepfake": {
+      "decision": {
+        "verdict": "<pass|fail|review>",
+        "policy": "<policy>"
+      }
+    },
+    "quality": {
+      "faces": []
+    },
+    "decision": {
+      "verdict": "<pass|fail|review>",
+      "policy": "verify.selfie.v1"
+    }
+  },
+  "error": null
+}

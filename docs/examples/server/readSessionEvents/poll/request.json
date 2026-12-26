@@ -1,0 +1,9 @@
+{
+  "schema": "ix.face/1",
+  "operation": "readSessionEvents",
+  "input": {
+    "sessionId": "sess-1",
+    "afterEventSequence": 0,
+    "limit": 8
+  }
+}

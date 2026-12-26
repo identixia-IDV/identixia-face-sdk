@@ -1,0 +1,2 @@
+sdk: sdk.listEnrollments("visitors", limit: 50)
+http: POST /api/face/v1/galleries/list-enrollments  Authorization: Bearer $FACE_TOKEN

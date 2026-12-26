@@ -1,0 +1,60 @@
+{
+  "schema": "ix.face/1",
+  "operation": "compareFaces",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-compareFaces",
+    "requestId": "r-compareFaces",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.identity.method3.v1"
+  },
+  "result": {
+    "similarityScore": {
+      "value": "<measured>",
+      "scale": "server3.curve.1",
+      "direction": "higher"
+    },
+    "probeFaceId": "f1",
+    "referenceFaceId": "f1",
+    "faces": {
+      "probe": [
+        {
+          "faceId": "f1",
+          "boundingBox": {
+            "x": "<measured>",
+            "y": "<measured>",
+            "width": "<measured>",
+            "height": "<measured>"
+          },
+          "confidence": "<measured>"
+        }
+      ],
+      "reference": [
+        {
+          "faceId": "f1",
+          "boundingBox": {
+            "x": "<measured>",
+            "y": "<measured>",
+            "width": "<measured>",
+            "height": "<measured>"
+          },
+          "confidence": "<measured>"
+        }
+      ]
+    },
+    "pairs": [
+      {
+        "probeFaceId": "f1",
+        "referenceFaceId": "f1",
+        "similarityScore": {
+          "value": "<measured>",
+          "scale": "server3.curve.1",
+          "direction": "higher"
+        }
+      }
+    ]
+  },
+  "error": null
+}

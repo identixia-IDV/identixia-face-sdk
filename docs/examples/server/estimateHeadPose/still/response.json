@@ -1,0 +1,36 @@
+{
+  "schema": "ix.face/1",
+  "operation": "estimateHeadPose",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-estimateHeadPose",
+    "requestId": "r-estimateHeadPose",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.analyze.v1"
+  },
+  "result": {
+    "orientation": "NORMAL",
+    "faces": [
+      {
+        "faceId": "f1",
+        "boundingBox": {
+          "x": 243.34,
+          "y": 99.94,
+          "width": 97.48,
+          "height": 134.19
+        },
+        "confidence": 0.99931,
+        "rawScore": 0.99978,
+        "filterScore": 0.84491,
+        "headPose": {
+          "yaw": -4.08,
+          "pitch": 6.98,
+          "roll": 0.57
+        }
+      }
+    ]
+  },
+  "error": null
+}

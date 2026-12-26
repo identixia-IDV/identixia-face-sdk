@@ -1,0 +1,3 @@
+sdk: sdk.assessLiveness(photoBytes, policy: "<policy>", mode: "async")
+http: POST /api/face/v1/liveness/assess  Authorization: Bearer $FACE_TOKEN
+note: HTTP 202. Poll getJobStatus and read readJobResults.

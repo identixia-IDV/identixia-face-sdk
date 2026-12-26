@@ -1,0 +1,2 @@
+sdk: sdk.getJobStatus("job-1")
+http: POST /api/face/v1/jobs/status  Authorization: Bearer $FACE_TOKEN

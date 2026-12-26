@@ -1,0 +1,2 @@
+sdk: sdk.getFaceLandmarks(photoBytes, landmarkScheme: "server.29")
+http: POST /api/face/v1/faces/landmarks  Authorization: Bearer $FACE_TOKEN

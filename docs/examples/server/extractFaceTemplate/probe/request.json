@@ -1,0 +1,15 @@
+{
+  "schema": "ix.face/1",
+  "operation": "extractFaceTemplate",
+  "input": {
+    "subject": {
+      "image": {
+        "part": "photo"
+      }
+    }
+  },
+  "options": {
+    "role": "probe",
+    "purpose": "account.verification"
+  }
+}

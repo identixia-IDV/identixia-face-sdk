@@ -1,0 +1,39 @@
+{
+  "schema": "ix.face/1",
+  "operation": "detectPresentationAttack",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-detectPresentationAttack",
+    "requestId": "r-detectPresentationAttack",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.pad.v1"
+  },
+  "result": {
+    "score": {
+      "value": "<measured>",
+      "scale": "<scale>",
+      "direction": "higher"
+    },
+    "faceId": "f1",
+    "faces": [
+      {
+        "faceId": "f1",
+        "boundingBox": {
+          "x": "<measured>",
+          "y": "<measured>",
+          "width": "<measured>",
+          "height": "<measured>"
+        },
+        "confidence": "<measured>",
+        "score": {
+          "value": "<measured>",
+          "scale": "mobile.pad.v2",
+          "direction": "higher"
+        }
+      }
+    ]
+  },
+  "error": null
+}

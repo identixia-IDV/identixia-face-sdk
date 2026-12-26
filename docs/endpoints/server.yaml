@@ -1,0 +1,2703 @@
+---
+schema: ix.face/1
+pipelinesDocument: pipelines/server.yaml
+transport: POST
+auth: bearer
+dispatcher: "/api/face/execute"
+health:
+  listener: separate
+  paths:
+  - "/livez"
+  - "/readyz"
+rules:
+- Every named route accepts the same JSON envelope as the dispatcher.
+- The route checks that body.operation is absent or equal to the route operation,
+  then sets it.
+- Images are base64 in JSON, or multipart with one request JSON part and one binary
+  part per name.
+- Host-only operations are refused on both the dispatcher and every named route.
+- The open pipeline admits the call. A route outside that pipeline returns unsupported
+  before inference. pipeline open means the call runs on the pipeline already opened.
+- HTTP 200 is a completed or partial evaluation, including an empty face list and
+  a fail or review decision.
+- HTTP 202 is an accepted frame, drain, or queued job.
+- A negative metadata.status is a technical failure.
+exampleNote: Request options are listed in endpoints/request-options.yaml. Each operation has a cases list. The sdk line is the typed call. The
+  http line is the route. A value written as <measured>, <pixels>, <years>, or <pass|fail|review>
+  is the field shape. The engine fills it. The detectFaces json case uses the blank
+  fixture, and its empty face list is that fixture's outcome. Every listed
+  operation is commercial. See pipelines/server.yaml.
+operations:
+- name: getCapabilities
+  path: "/api/face/v1/capabilities/list"
+  pipeline: open
+  input: {}
+  result:
+  - release
+  - platform
+  - pipelines
+  - operations
+  - capabilities
+  - limits
+  cases:
+  - name: list
+    sdk: sdk.getCapabilities()
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getCapabilities
+      input: {}
+    response:
+      schema: ix.face/1
+      operation: getCapabilities
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getCapabilities
+        requestId: r-getCapabilities
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        release: face.2.0.0
+        platform: linux-x86_64
+        pipelines:
+        - face.analyze.v1
+        - face.identity.method3.v1
+        - face.liveness.v1
+        - face.liveness.temporal.v1
+        - face.onboard.method3.v1
+        operations:
+        - detectFaces
+        - verifyFace
+        capabilities:
+        - id: face.detection
+        limits:
+          maxFaces: 50
+      error: null
+    http: 'POST /api/face/v1/capabilities/list  Authorization: Bearer $FACE_TOKEN'
+    note: pipelines and operations are abbreviated. The runtime returns the installed
+      pipelines and the operations the open pipeline runs.
+- name: describeCapability
+  path: "/api/face/v1/capabilities/describe"
+  pipeline: open
+  input:
+    id: string
+  result: capability
+  cases:
+  - name: detection
+    sdk: sdk.describeCapability("face.detection")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: describeCapability
+      input:
+        id: face.detection
+    response:
+      schema: ix.face/1
+      operation: describeCapability
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-describeCapability
+        requestId: r-describeCapability
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        id: face.detection
+        pipeline: face.onboard.method3.v1
+        fields:
+        - faces.boundingBox
+      error: null
+    http: 'POST /api/face/v1/capabilities/describe  Authorization: Bearer $FACE_TOKEN'
+- name: planExecution
+  path: "/api/face/v1/plans/preview"
+  pipeline: open
+  input:
+    request: child
+  result:
+  - feasible
+  - stages
+  - outputs
+  - missing
+  cases:
+  - name: detect
+    sdk: sdk.planExecution(detectRequest)
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: planExecution
+      input:
+        request:
+          schema: ix.face/1
+          operation: detectFaces
+          input:
+            image:
+              part: photo
+          fields:
+          - faces.boundingBox
+    response:
+      schema: ix.face/1
+      operation: planExecution
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-planExecution
+        requestId: r-planExecution
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        feasible: true
+        stages:
+        - detect
+        outputs:
+        - faces.boundingBox
+        missing: []
+      error: null
+    http: 'POST /api/face/v1/plans/preview  Authorization: Bearer $FACE_TOKEN'
+- name: warmUp
+  path:
+  hostOnly: true
+  pipeline: open
+  input:
+    requests: child[]
+  result:
+  - loaded
+  - reused
+  cases:
+  - name: local
+    sdk: sdk.warmUp([detectRequest])
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: warmUp
+      input:
+        requests:
+        - schema: ix.face/1
+          operation: detectFaces
+          input:
+            image:
+              part: photo
+          fields:
+          - faces.boundingBox
+    response:
+      schema: ix.face/1
+      operation: warmUp
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-warmUp
+        requestId: r-warmUp
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        loaded:
+        - face.detection
+        reused: []
+      error: null
+    note: POST /api/face/execute with this operation is refused. HTTP status 403,
+      error.code forbidden.
+- name: getLicenseStatus
+  path:
+  hostOnly: true
+  pipeline: open
+  input: {}
+  result:
+  - active
+  - tier
+  - recognition
+  - liveness
+  - licenseId
+  - customer
+  - issuedAt
+  - expiry
+  - daysRemaining
+  - reason
+  - sdks
+  - platforms
+  - allowVM
+  - allowDocker
+  - maxInstances
+  - document
+  cases:
+  - name: local
+    sdk: sdk.getLicenseStatus()
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getLicenseStatus
+      input: {}
+    response:
+      schema: ix.face/1
+      operation: getLicenseStatus
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getLicenseStatus
+        requestId: r-getLicenseStatus
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        active: true
+        tier: full
+        recognition: true
+        liveness: true
+        licenseId: IX-20261217-4F2A9C1E
+        customer: Example Customer
+        issuedAt: '2026-12-17'
+        expiry: '2030-12-31'
+        daysRemaining: 1475
+        sdks:
+        - face
+        - document
+        platforms:
+        - LINUX
+        - DOCKER
+        allowVM: false
+        allowDocker: true
+        maxInstances: 2
+        document:
+          level: 2
+          levelName: RECOGNITION_AUTHENTICITY
+          types:
+          - ID_CARD
+          - PASSPORT
+          - DRIVING_LICENSE
+          permissions:
+          - Doc.Common.Locate
+          - Doc.Common.DocumentType
+          - Doc.Recognition.OCR
+          - Doc.Recognition.MRZ
+          - Doc.Authenticity.Verify
+          - Doc.Quality.Glare
+          countries: all
+      error: null
+  - name: expired
+    sdk: sdk.getLicenseStatus()
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getLicenseStatus
+      input: {}
+    response:
+      schema: ix.face/1
+      operation: getLicenseStatus
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getLicenseStatus-expired
+        requestId: r-getLicenseStatus-expired
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        active: false
+        tier: none
+        recognition: false
+        liveness: false
+        expiry: '2026-11-30'
+        daysRemaining: -17
+        reason: expired
+      error: null
+    note: A license that was rejected or has run out. reason is not_activated, malformed, invalid_signature, wrong_device, sdk_not_licensed, platform_denied, docker_denied, vm_denied, expired, or instance_limit.
+- name: activateLicense
+  path:
+  hostOnly: true
+  pipeline: open
+  input:
+    license: string
+  result:
+  - active
+  - tier
+  - recognition
+  - liveness
+  - licenseId
+  - customer
+  - issuedAt
+  - expiry
+  - daysRemaining
+  - reason
+  - sdks
+  - platforms
+  - allowVM
+  - allowDocker
+  - maxInstances
+  - document
+  cases:
+  - name: local
+    sdk: sdk.activateLicense("IX2.<payload>.<sig>")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: activateLicense
+      input:
+        license: IX2.<payload>.<sig>
+    response:
+      schema: ix.face/1
+      operation: activateLicense
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-activateLicense
+        requestId: r-activateLicense
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        active: true
+        tier: full
+        recognition: true
+        liveness: true
+        licenseId: IX-20261217-4F2A9C1E
+        customer: Example Customer
+        issuedAt: '2026-12-17'
+        expiry: '2030-12-31'
+        daysRemaining: 1475
+        sdks:
+        - face
+        - document
+        platforms:
+        - LINUX
+        - DOCKER
+        allowVM: false
+        allowDocker: true
+        maxInstances: 2
+        document:
+          level: 2
+          levelName: RECOGNITION_AUTHENTICITY
+          types:
+          - ID_CARD
+          - PASSPORT
+          - DRIVING_LICENSE
+          permissions:
+          - Doc.Common.Locate
+          - Doc.Common.DocumentType
+          - Doc.Recognition.OCR
+          - Doc.Recognition.MRZ
+          - Doc.Authenticity.Verify
+          - Doc.Quality.Glare
+          countries: all
+      error: null
+    note: The token is IX2 from license.md. This example does not contain a real signature.
+- name: getMachineCode
+  path:
+  hostOnly: true
+  pipeline: open
+  input: {}
+  result:
+    machineCode: string
+  cases:
+  - name: local
+    sdk: sdk.getMachineCode()
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getMachineCode
+      input: {}
+    response:
+      schema: ix.face/1
+      operation: getMachineCode
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getMachineCode
+        requestId: r-getMachineCode
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        machineCode: IXMC2.<base64url json>
+      error: null
+- name: detectFaces
+  path: "/api/face/v1/faces/detect"
+  pipelines:
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  - face.liveness.v1
+  - face.onboard.method1.v1
+  - face.onboard.method2.v1
+  - face.onboard.method3.v1
+  input:
+    image: binary
+  options:
+    maxFaces: int
+    precision: float
+    filterThreshold: float
+    autoOrient: bool
+  fields:
+  - faces.boundingBox
+  result:
+    orientation: string
+    faces: []
+    truncated: bool
+  cases:
+  - name: json
+    sdk: 'sdk.detectFaces(photoBytes, maxFaces: 1, fields: ["faces.boundingBox"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: detectFaces
+      input:
+        image:
+          base64: iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR4nO3NMQ0AAAwDoPo33arYsQQMkB6LQCAQCAQCgUAg+BIMi1X0pjxKe0gAAAAASUVORK5CYII=
+      options:
+        maxFaces: 1
+      fields:
+      - faces.boundingBox
+    response:
+      schema: ix.face/1
+      operation: detectFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-detectFaces
+        requestId: r-detectFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces: []
+        truncated: false
+      error: null
+    http: 'POST /api/face/v1/faces/detect  Authorization: Bearer $FACE_TOKEN'
+    note: The base64 value is the blank fixture. An empty face list with status 0
+      is the outcome for that image.
+  - name: multipart
+    sdk: 'sdk.detectFaces(photoBytes, fields: ["faces.boundingBox"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: detectFaces
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.boundingBox
+    response:
+      schema: ix.face/1
+      operation: detectFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-detectFaces
+        requestId: r-detectFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: 243.34
+            "y": 99.94
+            width: 97.48
+            height: 134.19
+          confidence: 0.99931
+          rawScore: 0.99978
+          filterScore: 0.84491
+        truncated: false
+      error: null
+    http: POST /api/face/v1/faces/detect  -F request=@request.json;type=application/json  -F
+      photo=@portrait.jpg;type=image/jpeg
+    note: The part name photo matches input.image.part. These box and confidence values
+      are the macOS arm64 library result for the sample face. The result always includes
+      faceId, boundingBox, confidence, rawScore, and filterScore, and a top-level orientation.
+      confidence is the detector score mapped through the face-size precision table. A face is
+      kept when confidence reaches precision (0.5) and filterScore reaches filterThreshold (0.5).
+      When no face is found and autoOrient is on, the image is turned once by the orientation
+      network and searched again. orientation names that turn and boxes stay in the original image.
+- name: analyzeFaces
+  path: "/api/face/v1/faces/analyze"
+  pipelines:
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  input:
+    image: binary
+  options:
+    maxFaces: int
+    precision: float
+    filterThreshold: float
+    autoOrient: bool
+    poseMethod: int
+    qualityMethod: int
+    attributeMethod: int
+  fieldsRequired: true
+  result:
+    faces: []
+  cases:
+  - name: selected fields
+    sdk: 'sdk.analyzeFaces(photoBytes, fields: ["faces.boundingBox", "faces.quality"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: analyzeFaces
+      input:
+        image:
+          part: photo
+      options:
+        maxFaces: 1
+      fields:
+      - faces.boundingBox
+      - faces.quality
+    response:
+      schema: ix.face/1
+      operation: analyzeFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-analyzeFaces
+        requestId: r-analyzeFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: 243.34
+            "y": 99.94
+            width: 97.48
+            height: 134.19
+          confidence: 0.99931
+          rawScore: 0.99978
+          filterScore: 0.84491
+          quality:
+            method: 1
+            bestShot: 0.9459
+            blurriness: 0.1156
+            overexposure: 0.0
+            underexposure: 0.2207
+            eyesClosed:
+              left: 0.2126
+              right: 0.2634
+            occludedZones: []
+            angles:
+              yaw: -4.08
+              pitch: 6.98
+              roll: 0.57
+        truncated: false
+      error: null
+    http: 'POST /api/face/v1/faces/analyze  Authorization: Bearer $FACE_TOKEN'
+    note: fields is required. Unknown paths are rejected before inference. This case
+      runs detection and quality method 1, the default. qualityMethod 2 returns blur,
+      brightness, and noise. Age and gender run only when those fields are named.
+  - name: age and gender
+    sdk: 'sdk.analyzeFaces(photoBytes, fields: ["faces.estimatedAgeYears", "faces.attributes.gender"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: analyzeFaces
+      input:
+        image:
+          part: photo
+      options:
+        maxFaces: 1
+      fields:
+      - faces.estimatedAgeYears
+      - faces.attributes.gender
+    response:
+      schema: ix.face/1
+      operation: analyzeFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-analyzeFaces
+        requestId: r-analyzeFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          estimatedAgeYears: 21.8
+          attributes:
+            gender:
+              value: male
+              score: 0.979
+        truncated: false
+      error: null
+    http: 'POST /api/face/v1/faces/analyze  Authorization: Bearer $FACE_TOKEN'
+    note: This case runs detection, the age model, and the gender model. Glasses,
+      emotion, ethnicity, and the other attributes do not run.
+- name: getFaceLandmarks
+  path: "/api/face/v1/faces/landmarks"
+  pipelines:
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  input:
+    image: binary
+  options:
+    faceSelection:
+    - all
+    - largest
+    maxFaces: int
+    landmarkScheme: server.29
+  result:
+    faces: []
+  cases:
+  - name: 29 points
+    sdk: 'sdk.getFaceLandmarks(photoBytes, landmarkScheme: "server.29")'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: getFaceLandmarks
+      input:
+        image:
+          part: photo
+      options:
+        landmarkScheme: server.29
+      fields:
+      - faces.landmarks
+    response:
+      schema: ix.face/1
+      operation: getFaceLandmarks
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getFaceLandmarks
+        requestId: r-getFaceLandmarks
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: "<pixels>"
+            "y": "<pixels>"
+            width: "<pixels>"
+            height: "<pixels>"
+          landmarks:
+            scheme: server.29
+            points:
+            - "<x,y>"
+      error: null
+    http: 'POST /api/face/v1/faces/landmarks  Authorization: Bearer $FACE_TOKEN'
+- name: estimateHeadPose
+  path: "/api/face/v1/faces/pose"
+  pipelines:
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  - face.liveness.v1
+  input:
+    image: binary
+  options:
+    poseMethod: int
+  result:
+    faces:
+    - headPose
+  cases:
+  - name: still
+    sdk: sdk.estimateHeadPose(photoBytes)
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: estimateHeadPose
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.headPose
+    response:
+      schema: ix.face/1
+      operation: estimateHeadPose
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-estimateHeadPose
+        requestId: r-estimateHeadPose
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: 243.34
+            "y": 99.94
+            width: 97.48
+            height: 134.19
+          confidence: 0.99931
+          rawScore: 0.99978
+          filterScore: 0.84491
+          headPose:
+            yaw: -4.08
+            pitch: 6.98
+            roll: 0.57
+      error: null
+    http: 'POST /api/face/v1/faces/pose  Authorization: Bearer $FACE_TOKEN'
+    note: poseMethod 1, the default, is the head-angle network. poseMethod 2 is the regression
+      pose model.
+- name: assessFaceQuality
+  path: "/api/face/v1/faces/quality"
+  pipelines:
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  - face.liveness.v1
+  - face.onboard.method1.v1
+  - face.onboard.method2.v1
+  - face.onboard.method3.v1
+  input:
+    image: binary
+  options:
+    qualityMethod: int
+  result:
+    faces:
+    - quality
+  cases:
+  - name: still
+    sdk: sdk.assessFaceQuality(photoBytes)
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: assessFaceQuality
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.quality
+    response:
+      schema: ix.face/1
+      operation: assessFaceQuality
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-assessFaceQuality
+        requestId: r-assessFaceQuality
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: 243.34
+            "y": 99.94
+            width: 97.48
+            height: 134.19
+          confidence: 0.99931
+          rawScore: 0.99978
+          filterScore: 0.84491
+          quality:
+            method: 1
+            bestShot: 0.9459
+            blurriness: 0.1156
+            overexposure: 0.0
+            underexposure: 0.2207
+            eyesClosed:
+              left: 0.2126
+              right: 0.2634
+            occludedZones: []
+            angles:
+              yaw: -4.08
+              pitch: 6.98
+              roll: 0.57
+      error: null
+    http: 'POST /api/face/v1/faces/quality  Authorization: Bearer $FACE_TOKEN'
+    note: faces.quality, the default, runs every measure of the method. qualityMethod 1 returns
+      bestShot, blurriness, over- and underexposure, eyesClosed per eye, occludedZones (0-23),
+      and angles. qualityMethod 2 returns blur, brightness, and noise.
+  - name: one-measure
+    sdk: 'sdk.assessFaceQuality(photoBytes, fields: ["faces.quality.eyesClosed"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: assessFaceQuality
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.quality.eyesClosed
+    response:
+      schema: ix.face/1
+      operation: assessFaceQuality
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-assessFaceQuality
+        requestId: r-assessFaceQuality
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: 243.34
+            y: 99.94
+            width: 97.48
+            height: 134.19
+          confidence: 0.99931
+          rawScore: 0.99978
+          filterScore: 0.84491
+          quality:
+            method: 1
+            eyesClosed:
+              left: 0.2126
+              right: 0.2634
+      error: null
+    http: 'POST /api/face/v1/faces/quality  Authorization: Bearer $FACE_TOKEN'
+    note: 'Only the eye-closeness model runs, on the 29-point landmarks. Each faces.quality.<measure>
+      field runs its own model: bestShot, blurriness, exposure, eyesClosed, occludedZones, and
+      angles for qualityMethod 1; blur, brightness, and noise for qualityMethod 2.'
+- name: getFaceAttributes
+  path: "/api/face/v1/faces/attributes"
+  pipelines:
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  input:
+    image: binary
+  options:
+    attributeMethod: int
+  fieldsRequired: true
+  result:
+    faces:
+    - attributes
+  cases:
+  - name: glasses
+    sdk: 'sdk.getFaceAttributes(photoBytes, fields: ["faces.attributes.glasses"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getFaceAttributes
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.attributes.glasses
+    response:
+      schema: ix.face/1
+      operation: getFaceAttributes
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getFaceAttributes
+        requestId: r-getFaceAttributes
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: 243.34
+            "y": 99.94
+            width: 97.48
+            height: 134.19
+          confidence: 0.99931
+          rawScore: 0.99978
+          filterScore: 0.84491
+          attributes:
+            glasses:
+              value: none
+              score: 0.9998
+      error: null
+    http: 'POST /api/face/v1/faces/attributes  Authorization: Bearer $FACE_TOKEN'
+    note: One listed attribute runs the detector and that attribute's own model.
+      glasses, facialHair, hairColor, hairType, and headwear are separate models.
+      The parent path faces.attributes runs the whole set. Gender and ethnicity
+      run only when named and the license allows them. attributeMethod 1 reads glasses,
+      facialHair, hairColor, hairType, and headwear from one shared network. Eye closure is
+      eyesClosed in quality method 1.
+  - name: age, gender, ethnicity, and smile
+    sdk: 'sdk.getFaceAttributes(photoBytes, fields: ["faces.attributes.age", "faces.attributes.gender", "faces.attributes.ethnicity", "faces.attributes.smile"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getFaceAttributes
+      input:
+        image:
+          part: photo
+      fields:
+      - faces.attributes.age
+      - faces.attributes.gender
+      - faces.attributes.ethnicity
+      - faces.attributes.smile
+    response:
+      schema: ix.face/1
+      operation: getFaceAttributes
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getFaceAttributes
+        requestId: r-getFaceAttributes
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        orientation: NORMAL
+        faces:
+        - faceId: f1
+          boundingBox:
+            x: 243.34
+            "y": 99.94
+            width: 97.48
+            height: 134.19
+          confidence: 0.99931
+          rawScore: 0.99978
+          filterScore: 0.84491
+          attributes:
+            age: 21.8
+            smile:
+              value: false
+              score: 0.0007
+            gender:
+              value: male
+              score: 0.979
+            ethnicity:
+              value: caucasian
+              score: 0.9996
+      error: null
+    http: 'POST /api/face/v1/faces/attributes  Authorization: Bearer $FACE_TOKEN'
+    note: age, gender, and ethnicity are separate models, so each one can be requested alone.
+      age is the same age model as estimateAge and faces.estimatedAgeYears, in years. smile
+      is the emotion model's happiness probability and is true when it reaches 0.5; asking
+      for smile and emotion together runs the emotion model once.
+- name: cropFace
+  path: "/api/face/v1/faces/crop"
+  pipelines:
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  input:
+    subject: image
+  options:
+    crop: object
+  result:
+  - faceId
+  - croppedImage
+  - width
+  - height
+  - toInput
+  cases:
+  - name: padding
+    sdk: 'sdk.cropFace(photoBytes, crop: {padding: 0.2})'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: cropFace
+      input:
+        subject:
+          image:
+            part: photo
+      options:
+        crop:
+          padding: 0.2
+    response:
+      schema: ix.face/1
+      operation: cropFace
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-cropFace
+        requestId: r-cropFace
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        faceId: f1
+        croppedImage:
+          part: crop
+        width: "<pixels>"
+        height: "<pixels>"
+        toInput: "<matrix>"
+      error: null
+    http: 'POST /api/face/v1/faces/crop  Authorization: Bearer $FACE_TOKEN'
+    note: croppedImage is a named output part when the response is multipart.
+- name: estimateAge
+  path: "/api/face/v1/age/estimate"
+  pipelines:
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  input:
+    media: image
+  options:
+    faceSelection:
+    - all
+    - largest
+    maxFaces: int
+  result:
+  - estimatedAgeYears
+  - usedFrames
+  - faces
+  cases:
+  - name: still
+    sdk: sdk.estimateAge(photoBytes)
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: estimateAge
+      input:
+        media:
+          image:
+            part: photo
+    response:
+      schema: ix.face/1
+      operation: estimateAge
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-estimateAge
+        requestId: r-estimateAge
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        estimatedAgeYears: "<years>"
+        usedFrames: 1
+        faces:
+        - faceId: f1
+          estimatedAgeYears: "<years>"
+      error: null
+    http: 'POST /api/face/v1/age/estimate  Authorization: Bearer $FACE_TOKEN'
+- name: extractFaceTemplate
+  path: "/api/face/v1/templates/extract"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  - face.onboard.method1.v1
+  - face.onboard.method2.v1
+  - face.onboard.method3.v1
+  input:
+    subject: image
+  options:
+    role:
+    - probe
+    - enrollment
+    purpose: string
+  result:
+  - templateRef
+  - formatId
+  - modelRevision
+  - dimensions
+  - role
+  cases:
+  - name: probe
+    sdk: 'sdk.extractFaceTemplate(photoBytes, role: "probe", purpose: "account.verification")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: extractFaceTemplate
+      input:
+        subject:
+          image:
+            part: photo
+      options:
+        role: probe
+        purpose: account.verification
+    response:
+      schema: ix.face/1
+      operation: extractFaceTemplate
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-extractFaceTemplate
+        requestId: r-extractFaceTemplate
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        templateRef: tpl-1
+        formatId: server3.identify.v1
+        modelRevision: server3.r1
+        dimensions: 512
+        role: probe
+      error: null
+    http: 'POST /api/face/v1/templates/extract  Authorization: Bearer $FACE_TOKEN'
+    note: templateRef is a handle in this process. It is not a portable template file.
+- name: compareFaces
+  path: "/api/face/v1/faces/compare"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  - face.onboard.method1.v1
+  - face.onboard.method2.v1
+  - face.onboard.method3.v1
+  input:
+    probe: operand
+    reference: operand
+  options:
+    policy: optional
+    faceSelection: string
+    maxFaces: int
+  result:
+    similarityScore: score
+    probeFaceId: string
+    referenceFaceId: string
+    faces: object
+    pairs: list
+  cases:
+  - name: two images
+    sdk: sdk.compareFaces(probeBytes, referenceBytes)
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: compareFaces
+      input:
+        probe:
+          subject:
+            image:
+              part: selfie
+        reference:
+          subject:
+            image:
+              part: portrait
+    response:
+      schema: ix.face/1
+      operation: compareFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-compareFaces
+        requestId: r-compareFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        similarityScore:
+          value: "<measured>"
+          scale: server3.curve.1
+          direction: higher
+        probeFaceId: f1
+        referenceFaceId: f1
+        faces:
+          probe:
+          - faceId: f1
+            boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+            confidence: "<measured>"
+          reference:
+          - faceId: f1
+            boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+            confidence: "<measured>"
+        pairs:
+        - probeFaceId: f1
+          referenceFaceId: f1
+          similarityScore: {value: "<measured>", scale: server3.curve.1, direction: higher}
+      error: null
+    http: 'POST /api/face/v1/faces/compare  Authorization: Bearer $FACE_TOKEN'
+- name: verifyFace
+  path: "/api/face/v1/faces/verify"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  - face.onboard.method1.v1
+  - face.onboard.method2.v1
+  - face.onboard.method3.v1
+  input:
+    probe: operand
+    reference: operand
+  options:
+    policy: verify.selfie.v1
+    threshold: float
+    faceSelection: string
+    maxFaces: int
+  request:
+    purpose: account.verification
+  result:
+  - decision
+  - similarityScore
+  - probeFaceId
+  - referenceFaceId
+  - faces
+  - pairs
+  cases:
+  - name: two images
+    sdk: 'sdk.verifyFace(selfieBytes, portraitBytes, policy: "verify.selfie.v1", purpose:
+      "account.verification", fields: ["decision", "similarityScore"])'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: verifyFace
+      input:
+        probe:
+          subject:
+            image:
+              part: selfie
+        reference:
+          subject:
+            image:
+              part: portrait
+      purpose: account.verification
+      options:
+        policy: verify.selfie.v1
+      fields:
+      - decision
+      - similarityScore
+    response:
+      schema: ix.face/1
+      operation: verifyFace
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-verifyFace
+        requestId: r-verifyFace
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        decision:
+          verdict: "<pass|fail|review>"
+          policy: verify.selfie.v1
+        similarityScore:
+          value: "<measured>"
+          scale: server3.curve.1
+          direction: higher
+        probeFaceId: f1
+        referenceFaceId: f1
+        faces:
+          probe:
+          - faceId: f1
+            boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+            confidence: "<measured>"
+          reference:
+          - faceId: f1
+            boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+            confidence: "<measured>"
+        pairs:
+        - probeFaceId: f1
+          referenceFaceId: f1
+          similarityScore: {value: "<measured>", scale: server3.curve.1, direction: higher}
+          verdict: "<pass|fail>"
+      error: null
+    http: 'POST /api/face/v1/faces/verify  Authorization: Bearer $FACE_TOKEN'
+    note: Multipart parts are named selfie and portrait. Omit similarityScore from
+      fields when the caller wants the decision only. Status 0 includes fail and review.
+- name: searchFaces
+  path: "/api/face/v1/faces/search"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  input:
+    probe: operand
+    galleryId: string
+  options:
+    revision: string
+    topK: int
+    rankBy: similarity
+    policy: string
+    filter: object
+    faceSelection: string
+    maxFaces: int
+  result:
+  - revision
+  - candidates
+  - probeFaceId
+  - faces
+  cases:
+  - name: gallery
+    sdk: 'sdk.searchFaces(probeBytes, galleryId: "visitors", topK: 5)'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: searchFaces
+      input:
+        probe:
+          subject:
+            image:
+              part: selfie
+        galleryId: visitors
+      options:
+        revision: r2
+        topK: 5
+        rankBy: similarity
+        policy: verify.selfie.v1
+    response:
+      schema: ix.face/1
+      operation: searchFaces
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-searchFaces
+        requestId: r-searchFaces
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        revision: r2
+        candidates:
+        - subjectId: person-1
+          templateId: tpl-1
+          similarityScore:
+            value: "<measured>"
+            scale: server3.curve.1
+            direction: higher
+        probeFaceId: f1
+        faces:
+        - faceId: f1
+          boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+          confidence: "<measured>"
+          candidates:
+          - subjectId: person-1
+            templateId: tpl-1
+            similarityScore: {value: "<measured>", scale: server3.curve.1, direction: higher}
+      error: null
+    http: 'POST /api/face/v1/faces/search  Authorization: Bearer $FACE_TOKEN'
+- name: identifyFace
+  path: "/api/face/v1/faces/identify"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  input:
+    probe: operand
+    galleryId: string
+  options:
+    revision: string
+    topK: int
+    rankBy: similarity
+    policy: string
+    filter: object
+    threshold: float
+    faceSelection: string
+    maxFaces: int
+  result:
+  - revision
+  - candidates
+  - decision
+  - probeFaceId
+  - faces
+  cases:
+  - name: gallery
+    sdk: 'sdk.identifyFace(probeBytes, galleryId: "visitors", topK: 5, policy: "verify.selfie.v1")'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: identifyFace
+      input:
+        probe:
+          subject:
+            image:
+              part: selfie
+        galleryId: visitors
+      options:
+        revision: r2
+        topK: 5
+        rankBy: similarity
+        policy: verify.selfie.v1
+    response:
+      schema: ix.face/1
+      operation: identifyFace
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-identifyFace
+        requestId: r-identifyFace
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        revision: r2
+        candidates:
+        - subjectId: person-1
+          templateId: tpl-1
+          similarityScore:
+            value: "<measured>"
+            scale: server3.curve.1
+            direction: higher
+        decision:
+          verdict: "<pass|fail|review>"
+          policy: verify.selfie.v1
+        probeFaceId: f1
+        faces:
+        - faceId: f1
+          boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+          confidence: "<measured>"
+          candidates:
+          - subjectId: person-1
+            templateId: tpl-1
+            similarityScore: {value: "<measured>", scale: server3.curve.1, direction: higher}
+          decision: {verdict: "<pass|fail>", policy: verify.selfie.v1}
+      error: null
+    http: 'POST /api/face/v1/faces/identify  Authorization: Bearer $FACE_TOKEN'
+- name: detectPresentationAttack
+  path: "/api/face/v1/liveness/pad"
+  pipelines:
+  - face.liveness.v1
+  - face.onboard.method1.v1
+  - face.onboard.method2.v1
+  - face.onboard.method3.v1
+  input:
+    subject: image
+  options:
+    policy: string
+    faceSelection: string
+    maxFaces: int
+  result:
+    decision: optional
+    score: optional
+    faceId: string
+    faces: list
+  cases:
+  - name: still
+    sdk: 'sdk.detectPresentationAttack(photoBytes, policy: "<policy>")'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: detectPresentationAttack
+      input:
+        subject:
+          image:
+            part: photo
+      options:
+        policy: "<policy>"
+      fields:
+      - decision
+      - score
+    response:
+      schema: ix.face/1
+      operation: detectPresentationAttack
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-detectPresentationAttack
+        requestId: r-detectPresentationAttack
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.liveness.v1
+      result:
+        decision:
+          verdict: "<pass|fail|review>"
+          policy: "<policy>"
+        score:
+          value: "<measured>"
+          scale: "<scale>"
+          direction: higher
+        faceId: f1
+        faces:
+        - faceId: f1
+          boundingBox: {x: "<measured>", y: "<measured>", width: "<measured>", height: "<measured>"}
+          confidence: "<measured>"
+          score: "<measured>"
+          decision: {verdict: "<pass|fail>", policy: liveness.passive.v1}
+      error: null
+    http: 'POST /api/face/v1/liveness/pad  Authorization: Bearer $FACE_TOKEN'
+- name: detectDeepfake
+  path: "/api/face/v1/liveness/deepfake"
+  pipelines:
+  - face.liveness.v1
+  - face.onboard.method1.v1
+  - face.onboard.method2.v1
+  - face.onboard.method3.v1
+  input:
+    subject: image
+  options:
+    captureSource:
+    - upload
+    - camera
+    policy: string
+  result:
+  - decision
+  - score
+  cases:
+  - name: uploaded photo
+    sdk: 'sdk.detectDeepfake(photoBytes, policy: "deepfake.v1")'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: detectDeepfake
+      input:
+        subject:
+          image:
+            part: photo
+      options:
+        policy: deepfake.v1
+    response:
+      schema: ix.face/1
+      operation: detectDeepfake
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-detectDeepfake
+        requestId: r-detectDeepfake
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.liveness.v1
+      result:
+        score: "<measured>"
+        decision:
+          verdict: "<pass|fail>"
+          policy: deepfake.v1
+      error: null
+    http: 'POST /api/face/v1/liveness/deepfake  Authorization: Bearer $FACE_TOKEN'
+    note: score is the deepfake score. Higher means more likely a deepfake. Uploaded photos use the face check.
+  - name: camera capture
+    sdk: 'sdk.detectDeepfake(frameBytes, captureSource: "camera", policy: "deepfake.v1")'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: detectDeepfake
+      input:
+        subject:
+          image:
+            part: photo
+      options:
+        captureSource: camera
+        policy: deepfake.v1
+    response:
+      schema: ix.face/1
+      operation: detectDeepfake
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-detectDeepfake
+        requestId: r-detectDeepfake
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.liveness.v1
+      result:
+        score: "<measured>"
+        decision:
+          verdict: "<pass|fail>"
+          policy: deepfake.v1
+      error: null
+    http: 'POST /api/face/v1/liveness/deepfake  Authorization: Bearer $FACE_TOKEN'
+    note: Camera input runs the face check and the frame check and returns the higher deepfake score.
+- name: assessLiveness
+  path: "/api/face/v1/liveness/assess"
+  pipelines:
+  - face.liveness.v1
+  - face.liveness.temporal.v1
+  input:
+    media: image-or-frames
+  options:
+    policy: string
+  execution:
+    mode:
+    - sync
+    - async
+  result:
+  - decision
+  - checks
+  cases:
+  - name: still
+    sdk: 'sdk.assessLiveness(photoBytes, policy: "<policy>")'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: assessLiveness
+      input:
+        media:
+          image:
+            part: photo
+      options:
+        policy: "<policy>"
+      execution:
+        mode: sync
+    response:
+      schema: ix.face/1
+      operation: assessLiveness
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-assessLiveness
+        requestId: r-assessLiveness
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.liveness.v1
+      result:
+        decision:
+          verdict: "<pass|fail|review>"
+          policy: "<policy>"
+        checks:
+        - name: presentation
+          score:
+            value: "<measured>"
+            scale: "<scale>"
+            direction: higher
+      error: null
+    http: 'POST /api/face/v1/liveness/assess  Authorization: Bearer $FACE_TOKEN'
+  - name: five frames
+    sdk: 'sdk.assessLiveness(frames, policy: "temporal.v1")'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: assessLiveness
+      input:
+        media:
+          frames:
+          - frameSequence: 1
+            image:
+              part: frame1
+          - frameSequence: 2
+            image:
+              part: frame2
+          - frameSequence: 3
+            image:
+              part: frame3
+          - frameSequence: 4
+            image:
+              part: frame4
+          - frameSequence: 5
+            image:
+              part: frame5
+      options:
+        policy: "<policy>"
+    response:
+      schema: ix.face/1
+      operation: assessLiveness
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-assessLiveness
+        requestId: r-assessLiveness
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.liveness.temporal.v1
+      result:
+        decision:
+          verdict: "<pass|fail|review>"
+          policy: "<policy>"
+        checks:
+        - name: temporal
+      error: null
+    http: 'POST /api/face/v1/liveness/assess  Authorization: Bearer $FACE_TOKEN'
+    note: Open face.liveness.temporal.v1. Exactly five ordered frames.
+  - name: async
+    sdk: 'sdk.assessLiveness(photoBytes, policy: "<policy>", mode: "async")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: assessLiveness
+      input:
+        media:
+          image:
+            part: photo
+      options:
+        policy: "<policy>"
+      execution:
+        mode: async
+    response:
+      schema: ix.face/1
+      operation: assessLiveness
+      metadata:
+        status: 0
+        state: accepted
+        executionId: e-assessLiveness
+        requestId: r-assessLiveness
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.liveness.v1
+      result:
+        jobId: job-1
+        state: queued
+      error: null
+    http: 'POST /api/face/v1/liveness/assess  Authorization: Bearer $FACE_TOKEN'
+    note: HTTP 202. Poll getJobStatus and read readJobResults.
+- name: validateWorkflow
+  path: "/api/face/v1/workflows/validate"
+  pipeline: open
+  input:
+    pipeline: id
+  result:
+  - valid
+  - issues
+  cases:
+  - name: detect
+    sdk: sdk.validateWorkflow("face.onboard.method3.v1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: validateWorkflow
+      input:
+        pipeline: face.onboard.method3.v1
+    response:
+      schema: ix.face/1
+      operation: validateWorkflow
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-validateWorkflow
+        requestId: r-validateWorkflow
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        valid: true
+        issues: []
+      error: null
+    http: 'POST /api/face/v1/workflows/validate  Authorization: Bearer $FACE_TOKEN'
+- name: runWorkflow
+  path: "/api/face/v1/workflows/run"
+  pipeline: open
+  input:
+    pipeline: id
+    values: object
+  result: the pipeline result
+  cases:
+  - name: onboard
+    sdk: 'sdk.runWorkflow("face.onboard.method3.v1", values: {selfie: selfieBytes, portrait: portraitBytes})'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: runWorkflow
+      input:
+        pipeline: face.onboard.method3.v1
+        values:
+          selfie:
+            part: selfie
+          portrait:
+            part: portrait
+    response:
+      schema: ix.face/1
+      operation: runWorkflow
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-runWorkflow
+        requestId: r-runWorkflow
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        pad:
+          decision:
+            verdict: "<pass|fail|review>"
+            policy: "<policy>"
+          score:
+            value: "<measured>"
+            scale: "<scale>"
+            direction: higher
+        deepfake:
+          decision:
+            verdict: "<pass|fail|review>"
+            policy: "<policy>"
+        quality:
+          faces: []
+        decision:
+          verdict: "<pass|fail|review>"
+          policy: verify.selfie.v1
+      error: null
+    http: 'POST /api/face/v1/workflows/run  Authorization: Bearer $FACE_TOKEN'
+- name: processBatch
+  path: "/api/face/v1/batches/process"
+  pipeline: open
+  input:
+    items: []
+  result:
+    items: []
+  cases:
+  - name: two detects
+    sdk: sdk.processBatch([itemA, itemB])
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: processBatch
+      input:
+        items:
+        - id: a
+          request:
+            schema: ix.face/1
+            operation: detectFaces
+            input:
+              image:
+                part: a
+            fields:
+            - faces.boundingBox
+        - id: b
+          request:
+            schema: ix.face/1
+            operation: detectFaces
+            input:
+              image:
+                part: b
+            fields:
+            - faces.boundingBox
+    response:
+      schema: ix.face/1
+      operation: processBatch
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-processBatch
+        requestId: r-processBatch
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        items:
+        - id: a
+          result:
+            faces:
+            - faceId: f1
+              boundingBox:
+                x: "<pixels>"
+                "y": "<pixels>"
+                width: "<pixels>"
+                height: "<pixels>"
+        - id: b
+          result:
+            faces: []
+      error: null
+    http: 'POST /api/face/v1/batches/process  Authorization: Bearer $FACE_TOKEN'
+- name: releaseReference
+  path: "/api/face/v1/references/release"
+  pipeline: open
+  input:
+    ref: string
+  result:
+    released: bool
+  cases:
+  - name: template handle
+    sdk: sdk.releaseReference("tpl-1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: releaseReference
+      input:
+        ref: tpl-1
+    response:
+      schema: ix.face/1
+      operation: releaseReference
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-releaseReference
+        requestId: r-releaseReference
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        released: true
+      error: null
+    http: 'POST /api/face/v1/references/release  Authorization: Bearer $FACE_TOKEN'
+- name: getJobStatus
+  path: "/api/face/v1/jobs/status"
+  pipeline: open
+  input:
+    jobId: string
+  result:
+  - state
+  - completed
+  - total
+  - expiresAt
+  cases:
+  - name: queued
+    sdk: sdk.getJobStatus("job-1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getJobStatus
+      input:
+        jobId: job-1
+    response:
+      schema: ix.face/1
+      operation: getJobStatus
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getJobStatus
+        requestId: r-getJobStatus
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        state: running
+        completed: 0
+        total: 1
+        expiresAt: '2026-12-17T00:10:00Z'
+      error: null
+    http: 'POST /api/face/v1/jobs/status  Authorization: Bearer $FACE_TOKEN'
+- name: readJobResults
+  path: "/api/face/v1/jobs/results"
+  pipeline: open
+  input:
+    jobId: string
+    cursor: string
+    limit: int
+  result:
+  - items
+  - complete
+  - nextCursor
+  cases:
+  - name: page
+    sdk: 'sdk.readJobResults("job-1", limit: 20)'
+    placeholderNumbers: true
+    request:
+      schema: ix.face/1
+      operation: readJobResults
+      input:
+        jobId: job-1
+        limit: 20
+    response:
+      schema: ix.face/1
+      operation: readJobResults
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-readJobResults
+        requestId: r-readJobResults
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        items:
+        - decision:
+            verdict: "<pass|fail|review>"
+            policy: "<policy>"
+        complete: true
+        nextCursor:
+      error: null
+    http: 'POST /api/face/v1/jobs/results  Authorization: Bearer $FACE_TOKEN'
+- name: cancelJob
+  path: "/api/face/v1/jobs/cancel"
+  pipeline: open
+  input:
+    jobId: string
+  result:
+  - cancelled
+  - state
+  cases:
+  - name: cancel
+    sdk: sdk.cancelJob("job-1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: cancelJob
+      input:
+        jobId: job-1
+    response:
+      schema: ix.face/1
+      operation: cancelJob
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-cancelJob
+        requestId: r-cancelJob
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.onboard.method3.v1
+      result:
+        cancelled: true
+        state: cancelled
+      error: null
+    http: 'POST /api/face/v1/jobs/cancel  Authorization: Bearer $FACE_TOKEN'
+- name: createGallery
+  path: "/api/face/v1/galleries/create"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  idempotencyKey: true
+  input:
+    galleryId: string
+    formatId: server3.identify.v1
+    modelRevision: server3.r1
+  result:
+  - galleryId
+  - revision
+  - state
+  cases:
+  - name: create
+    sdk: 'sdk.createGallery("visitors", formatId: "server3.identify.v1", modelRevision:
+      "server3.r1", idempotencyKey: "create-visitors")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: createGallery
+      input:
+        galleryId: visitors
+        formatId: server3.identify.v1
+        modelRevision: server3.r1
+      idempotencyKey: create-visitors
+    response:
+      schema: ix.face/1
+      operation: createGallery
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-createGallery
+        requestId: r-createGallery
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        galleryId: visitors
+        revision: r1
+        state: ready
+      error: null
+    http: 'POST /api/face/v1/galleries/create  Authorization: Bearer $FACE_TOKEN'
+- name: enrollFace
+  path: "/api/face/v1/galleries/enroll"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  idempotencyKey: true
+  input:
+    galleryId: string
+    subjectId: string
+    templateId: string
+    source: operand
+    expectedRevision: string
+  result:
+  - subjectId
+  - templateId
+  - revision
+  cases:
+  - name: from image
+    sdk: 'sdk.enrollFace("visitors", "person-1", "tpl-1", portraitBytes, expectedRevision:
+      "r1", idempotencyKey: "enroll-tpl-1")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: enrollFace
+      input:
+        galleryId: visitors
+        subjectId: person-1
+        templateId: tpl-1
+        source:
+          subject:
+            image:
+              part: portrait
+        expectedRevision: r1
+      idempotencyKey: enroll-tpl-1
+    response:
+      schema: ix.face/1
+      operation: enrollFace
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-enrollFace
+        requestId: r-enrollFace
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        subjectId: person-1
+        templateId: tpl-1
+        revision: r2
+      error: null
+    http: 'POST /api/face/v1/galleries/enroll  Authorization: Bearer $FACE_TOKEN'
+- name: listEnrollments
+  path: "/api/face/v1/galleries/list-enrollments"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  input:
+    galleryId: string
+    limit: int
+    cursor: string
+  result:
+  - revision
+  - items
+  - nextCursor
+  cases:
+  - name: page
+    sdk: 'sdk.listEnrollments("visitors", limit: 50)'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: listEnrollments
+      input:
+        galleryId: visitors
+        limit: 50
+    response:
+      schema: ix.face/1
+      operation: listEnrollments
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-listEnrollments
+        requestId: r-listEnrollments
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        revision: r2
+        items:
+        - subjectId: person-1
+          templateId: tpl-1
+        nextCursor:
+      error: null
+    http: 'POST /api/face/v1/galleries/list-enrollments  Authorization: Bearer $FACE_TOKEN'
+- name: removeEnrollment
+  path: "/api/face/v1/galleries/remove-enrollment"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  idempotencyKey: true
+  input:
+    galleryId: string
+    templateId: string
+    expectedRevision: string
+  result:
+  - removedCount
+  - revision
+  cases:
+  - name: one template
+    sdk: 'sdk.removeEnrollment("visitors", "tpl-1", expectedRevision: "r2", idempotencyKey:
+      "remove-tpl-1")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: removeEnrollment
+      input:
+        galleryId: visitors
+        templateId: tpl-1
+        expectedRevision: r2
+      idempotencyKey: remove-tpl-1
+    response:
+      schema: ix.face/1
+      operation: removeEnrollment
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-removeEnrollment
+        requestId: r-removeEnrollment
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        removedCount: 1
+        revision: r3
+      error: null
+    http: 'POST /api/face/v1/galleries/remove-enrollment  Authorization: Bearer $FACE_TOKEN'
+- name: buildGalleryIndex
+  path: "/api/face/v1/galleries/build-index"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  idempotencyKey: true
+  input:
+    galleryId: string
+    expectedRevision: string
+    sourceRef: string
+    formatId: string
+  result: receipt
+  cases:
+  - name: queue
+    sdk: 'sdk.buildGalleryIndex("visitors", expectedRevision: "r2", sourceRef: "visitors",
+      formatId: "server3.identify.v1", idempotencyKey: "build-r2")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: buildGalleryIndex
+      input:
+        galleryId: visitors
+        expectedRevision: r2
+        sourceRef: visitors
+        formatId: server3.identify.v1
+      idempotencyKey: build-r2
+    response:
+      schema: ix.face/1
+      operation: buildGalleryIndex
+      metadata:
+        status: 0
+        state: accepted
+        executionId: e-buildGalleryIndex
+        requestId: r-buildGalleryIndex
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        jobId: job-idx
+        state: queued
+      error: null
+    http: 'POST /api/face/v1/galleries/build-index  Authorization: Bearer $FACE_TOKEN'
+    note: HTTP 202. Publish only after this job succeeds.
+- name: publishGalleryIndex
+  path: "/api/face/v1/galleries/publish-index"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  idempotencyKey: true
+  input:
+    galleryId: string
+    expectedRevision: string
+    jobId: string
+  result:
+  - revision
+  - indexed
+  - rejected
+  cases:
+  - name: publish
+    sdk: 'sdk.publishGalleryIndex("visitors", expectedRevision: "r2", jobId: "job-idx",
+      idempotencyKey: "publish-r2")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: publishGalleryIndex
+      input:
+        galleryId: visitors
+        expectedRevision: r2
+        jobId: job-idx
+      idempotencyKey: publish-r2
+    response:
+      schema: ix.face/1
+      operation: publishGalleryIndex
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-publishGalleryIndex
+        requestId: r-publishGalleryIndex
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        revision: r3
+        indexed: 1
+        rejected: 0
+      error: null
+    http: 'POST /api/face/v1/galleries/publish-index  Authorization: Bearer $FACE_TOKEN'
+- name: getGalleryStatus
+  path: "/api/face/v1/galleries/status"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  input:
+    galleryId: string
+  result:
+  - revision
+  - state
+  - formatId
+  - count
+  - modelRevision
+  cases:
+  - name: status
+    sdk: sdk.getGalleryStatus("visitors")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getGalleryStatus
+      input:
+        galleryId: visitors
+    response:
+      schema: ix.face/1
+      operation: getGalleryStatus
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getGalleryStatus
+        requestId: r-getGalleryStatus
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        revision: r2
+        state: ready
+        formatId: server3.identify.v1
+        count: 1
+        modelRevision: server3.r1
+      error: null
+    http: 'POST /api/face/v1/galleries/status  Authorization: Bearer $FACE_TOKEN'
+- name: deleteGallery
+  path: "/api/face/v1/galleries/delete"
+  pipelines:
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  idempotencyKey: true
+  input:
+    galleryId: string
+    expectedRevision: string
+    confirmId: string
+  result:
+    deleted: bool
+  cases:
+  - name: confirm
+    sdk: 'sdk.deleteGallery("visitors", expectedRevision: "r2", confirmId: "visitors",
+      idempotencyKey: "delete-visitors")'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: deleteGallery
+      input:
+        galleryId: visitors
+        expectedRevision: r2
+        confirmId: visitors
+      idempotencyKey: delete-visitors
+    response:
+      schema: ix.face/1
+      operation: deleteGallery
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-deleteGallery
+        requestId: r-deleteGallery
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.identity.method3.v1
+      result:
+        deleted: true
+      error: null
+    http: 'POST /api/face/v1/galleries/delete  Authorization: Bearer $FACE_TOKEN'
+- name: startSession
+  path:
+  pipelines: &id001
+  - face.analyze.v1
+  - face.analyze.detect2.v1
+  - face.analyze.detect3.v1
+  - face.analyze.attributes1.v1
+  - face.identity.method1.v1
+  - face.identity.method2.v1
+  - face.identity.method3.v1
+  - face.liveness.v1
+  - face.onboard.method1.v1
+  - face.onboard.method2.v1
+  - face.onboard.method3.v1
+  input:
+    kind: capture
+    eventFields:
+    - string
+    trackMaxMissedFrames: int
+  result:
+  - sessionId
+  - effectiveConfig
+  cases:
+  - name: tracking
+    sdk: 'sdk.startSession(kind: "capture", eventFields: ["faces.attributes.age", "faces.attributes.gender",
+      "faces.quality.bestShot", "faces.headPose"])'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: startSession
+      input:
+        kind: capture
+        eventFields:
+        - faces.attributes.age
+        - faces.attributes.gender
+        - faces.quality.bestShot
+        - faces.headPose
+    response:
+      schema: ix.face/1
+      operation: startSession
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-startSession
+        requestId: r-startSession
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        sessionId: sess-1
+        effectiveConfig:
+          kind: capture
+          eventFields:
+          - faces.attributes.age
+          - faces.attributes.gender
+          - faces.quality.bestShot
+          - faces.headPose
+          trackMaxMissedFrames: 10
+          bestShot: true
+      error: null
+    http: 'POST /api/face/execute  Authorization: Bearer $FACE_TOKEN'
+    note: eventFields takes any analyzeFaces field, and each frame runs only those models.
+      Up to 64 sessions are open at once. Sessions live in the library process. Over HTTP
+      they go through the dispatcher, so one service process must handle the whole session.
+- name: submitFrame
+  path:
+  pipelines: *id001
+  input:
+    sessionId: string
+    frame:
+      frameSequence: int
+      timestampMs: int
+      image: binary
+  result:
+  - acceptedFrameSequence
+  - queueDepth
+  - faces
+  cases:
+  - name: frame
+    sdk: sdk.submitFrame(sessionId, frame)
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: submitFrame
+      input:
+        sessionId: sess-1
+        frame:
+          frameSequence: 1
+          timestampMs: 0
+          image:
+            part: photo
+    response:
+      schema: ix.face/1
+      operation: submitFrame
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-submitFrame
+        requestId: r-submitFrame
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        acceptedFrameSequence: 1
+        queueDepth: 0
+        faces:
+        - trackId: track-1
+          boundingBox:
+            x: 243.34
+            y: 99.94
+            width: 97.48
+            height: 134.19
+          confidence: 0.99931
+          headPose:
+            yaw: -4.08
+            pitch: 6.98
+            roll: 0.57
+          quality:
+            method: 1
+            bestShot: 0.9459
+          attributes:
+            age: 21.8
+            gender:
+              value: male
+              score: 0.979
+      error: null
+    http: 'POST /api/face/execute  Authorization: Bearer $FACE_TOKEN'
+    note: Each face carries trackId, boundingBox, confidence, and the session's eventFields.
+      A face keeps its trackId while its box overlaps the previous one. Native call is ix_face_session_push.
+- name: readSessionEvents
+  path:
+  pipelines: *id001
+  input:
+    sessionId: string
+    afterEventSequence: int
+    limit: int
+  result:
+  - events
+  - nextEventSequence
+  - hasMore
+  - oldestEventSequence
+  - closed
+  cases:
+  - name: poll
+    sdk: 'sdk.readSessionEvents("sess-1", afterEventSequence: 0, limit: 8)'
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: readSessionEvents
+      input:
+        sessionId: sess-1
+        afterEventSequence: 0
+        limit: 8
+    response:
+      schema: ix.face/1
+      operation: readSessionEvents
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-readSessionEvents
+        requestId: r-readSessionEvents
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        events:
+        - eventSequence: 1
+          type: trackStarted
+          frameSequence: 1
+          trackId: track-1
+        - eventSequence: 2
+          type: frame
+          frameSequence: 1
+          timestampMs: 0
+          faces:
+          - trackId: track-1
+            boundingBox:
+              x: 243.34
+              y: 99.94
+              width: 97.48
+              height: 134.19
+            confidence: 0.99931
+            headPose:
+              yaw: -4.08
+              pitch: 6.98
+              roll: 0.57
+            quality:
+              method: 1
+              bestShot: 0.9459
+            attributes:
+              age: 21.8
+              gender:
+                value: male
+                score: 0.979
+        nextEventSequence: 2
+        hasMore: false
+        oldestEventSequence: 1
+        closed: false
+      error: null
+    http: 'POST /api/face/execute  Authorization: Bearer $FACE_TOKEN'
+    note: Event types are trackStarted, frame, trackEnded, and sessionFinished. The newest
+      256 events are kept. Native call is ix_face_session_poll.
+- name: getBestShot
+  path:
+  pipelines: *id001
+  input:
+    sessionId: string
+    trackId: string
+  result:
+  - trackId
+  - bestFrameSequence
+  - boundingBox
+  - bestShot
+  - quality
+  - image
+  cases:
+  - name: track
+    sdk: sdk.getBestShot("sess-1", "track-1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: getBestShot
+      input:
+        sessionId: sess-1
+        trackId: track-1
+    response:
+      schema: ix.face/1
+      operation: getBestShot
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-getBestShot
+        requestId: r-getBestShot
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        trackId: track-1
+        bestFrameSequence: 1
+        boundingBox:
+          x: 243.3
+          y: 99.9
+          width: 97.5
+          height: 134.2
+        bestShot: 0.9459
+        quality:
+          method: 1
+          bestShot: 0.9459
+        image:
+          width: 232
+          height: 270
+      error: null
+    http: 'POST /api/face/execute  Authorization: Bearer $FACE_TOKEN'
+    note: Needs faces.quality.bestShot in eventFields. ix_face_best_shot with the same sessionId
+      and trackId copies the face crop as RGB; image gives its size.
+- name: finishSession
+  path:
+  pipelines: *id001
+  input:
+    sessionId: string
+  result:
+  - sessionId
+  - closing
+  - lastAcceptedFrameSequence
+  cases:
+  - name: finish
+    sdk: sdk.finishSession("sess-1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: finishSession
+      input:
+        sessionId: sess-1
+    response:
+      schema: ix.face/1
+      operation: finishSession
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-finishSession
+        requestId: r-finishSession
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        sessionId: sess-1
+        closing: true
+        lastAcceptedFrameSequence: 1
+      error: null
+    http: 'POST /api/face/execute  Authorization: Bearer $FACE_TOKEN'
+    note: Ends every open track and adds sessionFinished. Events and best shots stay readable
+      until cancelSession.
+- name: cancelSession
+  path:
+  pipelines: *id001
+  input:
+    sessionId: string
+  result:
+    cancelled: bool
+  cases:
+  - name: cancel
+    sdk: sdk.cancelSession("sess-1")
+    placeholderNumbers: false
+    request:
+      schema: ix.face/1
+      operation: cancelSession
+      input:
+        sessionId: sess-1
+    response:
+      schema: ix.face/1
+      operation: cancelSession
+      metadata:
+        status: 0
+        state: completed
+        executionId: e-cancelSession
+        requestId: r-cancelSession
+        timestamp: '2026-12-17T00:00:00Z'
+        release: face.2.0.0
+        pipeline: face.analyze.v1
+      result:
+        cancelled: true
+      error: null
+    http: 'POST /api/face/execute  Authorization: Bearer $FACE_TOKEN'
+    note: Drops the session and its events.
+limits:
+  encodedImageBytes: 16777216
+  decodedMegapixels: 32
+  maxFaces: 50
+  searchCandidates: 100
+  videoSeconds: 30
+  decodedFrames: 900
+  sessionIdleSeconds: 60
+  eventDrainSeconds: 15
+  transientReferenceSeconds: 30
+verify:
+  policy: verify.selfie.v1
+  threshold: 0.7
+  scale: server3.curve.1

@@ -1,0 +1,28 @@
+{
+  "schema": "ix.face/1",
+  "operation": "verifyFace",
+  "input": {
+    "probe": {
+      "subject": {
+        "image": {
+          "part": "selfie"
+        }
+      }
+    },
+    "reference": {
+      "subject": {
+        "image": {
+          "part": "portrait"
+        }
+      }
+    }
+  },
+  "purpose": "account.verification",
+  "options": {
+    "policy": "verify.selfie.v1"
+  },
+  "fields": [
+    "decision",
+    "similarityScore"
+  ]
+}

@@ -1,0 +1,2 @@
+sdk: sdk.deleteGallery("visitors", expectedRevision: "r2", confirmId: "visitors", idempotencyKey: "delete-visitors")
+http: POST /api/face/v1/galleries/delete  Authorization: Bearer $FACE_TOKEN

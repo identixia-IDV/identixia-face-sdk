@@ -1,0 +1,3 @@
+sdk: sdk.verifyFace(selfieBytes, portraitBytes, policy: "verify.selfie.v1", purpose: "account.verification", fields: ["decision", "similarityScore"])
+http: POST /api/face/v1/faces/verify  Authorization: Bearer $FACE_TOKEN
+note: Multipart parts are named selfie and portrait. Omit similarityScore from fields when the caller wants the decision only. Status 0 includes fail and review.

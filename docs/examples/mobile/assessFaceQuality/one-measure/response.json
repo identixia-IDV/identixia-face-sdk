@@ -1,0 +1,34 @@
+{
+  "schema": "ix.face/1",
+  "operation": "assessFaceQuality",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-assessFaceQuality",
+    "requestId": "r-assessFaceQuality",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.inspect.v1"
+  },
+  "result": {
+    "orientation": "NORMAL",
+    "faces": [
+      {
+        "faceId": "f1",
+        "boundingBox": {
+          "x": 241.81,
+          "y": 105.63,
+          "width": 95.83,
+          "height": 128.07
+        },
+        "confidence": 0.99894,
+        "rawScore": 0.99927,
+        "filterScore": 0.80336,
+        "quality": {
+          "bestShot": 0.945
+        }
+      }
+    ]
+  },
+  "error": null
+}

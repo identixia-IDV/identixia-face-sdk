@@ -1,0 +1,2 @@
+sdk: sdk.submitFrame(sessionId, frame)
+note: Each face carries trackId, boundingBox, confidence, and the session's eventFields. Native call is ix_face_session_push.

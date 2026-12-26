@@ -1,0 +1,7 @@
+{
+  "schema": "ix.face/1",
+  "operation": "releaseReference",
+  "input": {
+    "ref": "tpl-1"
+  }
+}

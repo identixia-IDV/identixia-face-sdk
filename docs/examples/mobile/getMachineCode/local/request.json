@@ -1,0 +1,5 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getMachineCode",
+  "input": {}
+}

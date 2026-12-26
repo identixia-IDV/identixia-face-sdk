@@ -1,0 +1,38 @@
+{
+  "schema": "ix.face/1",
+  "operation": "processBatch",
+  "input": {
+    "items": [
+      {
+        "id": "a",
+        "request": {
+          "schema": "ix.face/1",
+          "operation": "detectFaces",
+          "input": {
+            "image": {
+              "part": "a"
+            }
+          },
+          "fields": [
+            "faces.boundingBox"
+          ]
+        }
+      },
+      {
+        "id": "b",
+        "request": {
+          "schema": "ix.face/1",
+          "operation": "detectFaces",
+          "input": {
+            "image": {
+              "part": "b"
+            }
+          },
+          "fields": [
+            "faces.boundingBox"
+          ]
+        }
+      }
+    ]
+  }
+}

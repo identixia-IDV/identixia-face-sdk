@@ -1,0 +1,3 @@
+sdk: sdk.getBestShot("sess-1", "track-1")
+http: POST /api/face/execute  Authorization: Bearer $FACE_TOKEN
+note: Needs faces.quality.bestShot in eventFields. ix_face_best_shot with the same sessionId and trackId copies the face crop as RGB; image gives its size.

@@ -1,0 +1,2 @@
+sdk: sdk.activateLicense("IX2.<payload>.<sig>")
+note: The token is IX2 from license.md. This example does not contain a real signature.

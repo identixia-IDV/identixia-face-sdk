@@ -1,0 +1,2 @@
+sdk: sdk.activateLicense("IX2.<payload>.<sig>")
+note: Example token only. The signature bytes are not a license.

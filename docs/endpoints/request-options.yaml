@@ -1,0 +1,325 @@
+schema: ix.face/1
+appliesTo:
+  - endpoints/server.yaml
+  - endpoints/mobile.yaml
+rule: An unknown request key or an unknown options key is rejected before inference. fields selects the work that runs and the values that come back.
+
+common:
+  - name: schema
+    required: true
+    value: ix.face/1
+  - name: operation
+    required: true
+    note: A named route sets this when the body omits it. A body value that disagrees with the route is rejected.
+  - name: requestId
+    required: false
+    type: string
+  - name: purpose
+    required: false
+    type: string
+    note: Checked against the bearer token when present. verifyFace sends account.verification unless the caller sets another approved purpose.
+  - name: input
+    required: true
+    note: Empty object for getCapabilities, getLicenseStatus, and getMachineCode.
+  - name: options
+    required: false
+    note: Operation members are listed below. Omit the object when the operation has no members.
+  - name: fields
+    required: false
+    type: "string[]"
+    note: Required on analyzeFaces and getFaceAttributes. An omitted list uses that operation's default. A parent path such as faces.attributes selects the whole group.
+  - name: execution.mode
+    required: false
+    values: [sync, async]
+    note: assessLiveness accepts async and then returns a job. Other calls in this contract stay sync.
+  - name: execution.timeoutMs
+    required: false
+    type: int
+    note: The worker uses the smaller of this value and the host deadline.
+  - name: execution.priority
+    required: false
+    values: [normal, interactive]
+  - name: idempotencyKey
+    required: false
+    type: string
+    note: Required on createGallery, enrollFace, removeEnrollment, buildGalleryIndex, publishGalleryIndex, and deleteGallery.
+
+serverOptions:
+  - operation: detectFaces
+    options:
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50}
+      - {name: precision, required: false, type: float, min: 0, max: 1, default: 0.5}
+      - {name: filterThreshold, required: false, type: float, min: 0, max: 1, default: 0.5}
+      - {name: autoOrient, required: false, type: bool, default: true}
+      - {name: poseMethod, required: false, values: [1, 2], default: 1}
+    fields:
+      default: [faces.boundingBox]
+      values: [faces.boundingBox, faces.confidence, faces.landmarks, faces.headPose]
+      note: The default result includes faceId, boundingBox, confidence, rawScore, and filterScore, and a top-level orientation. faces.headPose adds yaw, pitch, and roll and runs the pose model.
+    note: confidence is the detector score mapped through the face-size precision table. A face is kept when confidence reaches precision and filterScore reaches filterThreshold. With autoOrient, an image with no face is turned once by the orientation network and searched again.
+  - operation: analyzeFaces
+    options:
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50}
+      - {name: precision, required: false, type: float, min: 0, max: 1, default: 0.5}
+      - {name: filterThreshold, required: false, type: float, min: 0, max: 1, default: 0.5}
+      - {name: autoOrient, required: false, type: bool, default: true}
+      - {name: poseMethod, required: false, values: [1, 2], default: 1}
+      - {name: qualityMethod, required: false, values: [1, 2], default: 1}
+      - {name: attributeMethod, required: false, values: [1, 2], default: 2}
+    fields:
+      required: true
+      values: [faces.boundingBox, faces.confidence, faces.landmarks, faces.headPose, faces.quality, faces.quality.bestShot, faces.quality.blurriness, faces.quality.exposure, faces.quality.eyesClosed, faces.quality.occludedZones, faces.quality.angles, faces.quality.sharpness, faces.quality.blur, faces.quality.brightness, faces.quality.noise, faces.attributes, faces.attributes.glasses, faces.attributes.facialHair, faces.attributes.hairColor, faces.attributes.hairType, faces.attributes.headwear, faces.attributes.mask, faces.attributes.emotion, faces.attributes.gender, faces.attributes.ethnicity, faces.attributes.makeup, faces.attributes.occlusion, faces.attributes.age, faces.attributes.smile, faces.estimatedAgeYears]
+      note: Only the named fields run. faces.attributes runs the attribute set. faces.attributes.gender runs the gender model and not the other attributes. faces.estimatedAgeYears runs the age model. faces.quality runs every measure of the quality method; a faces.quality.<measure> field runs that measure's model alone, as in assessFaceQuality.
+  - operation: getFaceLandmarks
+    options:
+      - {name: landmarkScheme, required: true, values: [server.29]}
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 50}
+    fields:
+      default: [faces.boundingBox, faces.landmarks]
+    note: server.29 is the 29-point set. face.analyze.v1 uses the heatmap model. Quality method 1 uses the regression model.
+  - operation: estimateHeadPose
+    options:
+      - {name: poseMethod, required: false, values: [1, 2], default: 1}
+    fields:
+      default: [faces.headPose]
+  - operation: assessFaceQuality
+    options:
+      - {name: qualityMethod, required: false, values: [1, 2], default: 1}
+    fields:
+      default: [faces.quality]
+      values: [faces.boundingBox, faces.quality, faces.quality.bestShot, faces.quality.blurriness, faces.quality.exposure, faces.quality.eyesClosed, faces.quality.occludedZones, faces.quality.angles, faces.quality.sharpness, faces.quality.blur, faces.quality.brightness, faces.quality.noise]
+    note: Every detected face is scored, up to maxFaces. faces.quality returns every measure of the method; qualityMethod 1 returns method, bestShot, blurriness, overexposure, underexposure, eyesClosed (left, right), occludedZones, and angles, and qualityMethod 2 returns method, blur, brightness, and noise. A faces.quality.<measure> field runs only that measure's model and returns method plus that key. bestShot, blurriness, exposure (overexposure and underexposure), eyesClosed, occludedZones, and angles are method 1; blur, brightness, and noise are method 2 and share one model. sharpness is the blur measure of the method in use. Measures from both methods in one call fail unless qualityMethod is set, and a measure outside the set qualityMethod fails.
+  - operation: getFaceAttributes
+    options:
+      - {name: attributeMethod, required: false, values: [1, 2], default: 2}
+    fields:
+      required: true
+      values:
+        - faces.attributes.glasses
+        - faces.attributes.facialHair
+        - faces.attributes.hairColor
+        - faces.attributes.hairType
+        - faces.attributes.headwear
+        - faces.attributes.mask
+        - faces.attributes.emotion
+        - faces.attributes.gender
+        - faces.attributes.ethnicity
+        - faces.attributes.makeup
+        - faces.attributes.occlusion
+        - faces.attributes.age
+        - faces.attributes.smile
+      note: One name runs that model. faces.attributes runs the set. age, gender, and ethnicity also need their license bits. faces.attributes.age is the estimateAge model, in years. attributeMethod 1 reads glasses, facialHair, hairColor, hairType, and headwear from one shared network. eyesOpen is a mobile field. Server eye state is eyesClosed in quality method 1.
+  - operation: cropFace
+    options:
+      - {name: crop, required: true, type: object}
+  - operation: estimateAge
+    options:
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    note: estimatedAgeYears is the largest face. Each entry in faces carries its own estimatedAgeYears.
+  - operation: extractFaceTemplate
+    options:
+      - {name: role, required: true, values: [probe, enrollment]}
+      - {name: purpose, required: true, type: string}
+  - operation: compareFaces
+    options:
+      - {name: policy, required: false, type: string}
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      default: [similarityScore]
+    note: Every probe face is compared with every reference face. similarityScore, probeFaceId, and referenceFaceId describe the best pair. faces lists the probe and reference faces, and pairs lists every pair from the highest score down.
+  - operation: verifyFace
+    options:
+      - {name: policy, required: true, type: string, default: verify.selfie.v1}
+      - {name: threshold, required: false, type: float, min: 0, max: 1, default: 0.7, note: Applies to every recognition method.}
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      default: [decision]
+      values: [decision, similarityScore]
+    note: Every probe face is compared with every reference face. decision and similarityScore come from the best pair, named by probeFaceId and referenceFaceId. faces lists the probe and reference faces, and pairs lists every pair with its own verdict, highest score first.
+  - operation: searchFaces
+    options:
+      - {name: revision, required: true, type: string}
+      - {name: topK, required: true, type: int, min: 1, max: 100}
+      - {name: rankBy, required: true, values: [similarity]}
+      - {name: policy, required: true, type: string}
+      - {name: filter, required: false, type: object}
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    note: Each probe face is searched. candidates and probeFaceId come from the face with the highest top score, and faces holds each probe face with its own candidates.
+  - operation: identifyFace
+    options:
+      - {name: revision, required: true, type: string}
+      - {name: topK, required: true, type: int, min: 1, max: 100}
+      - {name: rankBy, required: true, values: [similarity]}
+      - {name: policy, required: true, type: string}
+      - {name: filter, required: false, type: object}
+      - {name: threshold, required: false, type: float, min: 0, max: 1, default: 0.7, note: Applies to every recognition method.}
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      default: [decision]
+      values: [decision, similarityScore]
+  - operation: detectPresentationAttack
+    options:
+      - {name: policy, required: true, type: string}
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      values: [decision, score]
+    note: Every face is scored. score, decision, and faceId describe the largest face. faces holds each face with its own score and decision.
+  - operation: detectDeepfake
+    options:
+      - {name: captureSource, required: false, values: [upload, camera], default: upload, note: "camera marks a direct camera capture. The face check always runs. Camera input also runs the frame check, and score is the higher deepfake probability. Uploaded photos use the face check, because the frame check flags most photos that are not direct camera captures. Higher score means more likely a deepfake. Pass when the score is 0.5 or lower."}
+      - {name: policy, required: true, type: string}
+    fields:
+      values: [decision, score]
+  - operation: assessLiveness
+    options:
+      - {name: policy, required: true, type: string}
+    fields:
+      values: [decision, checks]
+    note: execution.mode async is allowed. Five-frame media uses face.liveness.temporal.v1.
+  - operation: readJobResults
+    input:
+      - {name: cursor, required: false, type: string}
+      - {name: limit, required: false, type: int}
+  - operation: listEnrollments
+    input:
+      - {name: limit, required: false, type: int}
+      - {name: cursor, required: false, type: string}
+
+  - operation: startSession
+    options:
+      - {name: eventFields, required: false, type: "string[]", default: [faces.boundingBox], note: Any analyzeFaces field. Each submitted frame runs only these.}
+      - {name: trackMaxMissedFrames, required: false, type: int, min: 0, max: 1000, default: 10, note: A track ends after this many frames in a row without its face.}
+      - {name: qualityMethod, required: false, values: [1, 2], default: 1}
+      - {name: poseMethod, required: false, values: [1, 2], default: 1}
+      - {name: attributeMethod, required: false, values: [1, 2], default: 2}
+    note: Up to 64 sessions are open at once; a new one replaces the oldest finished session. getBestShot needs faces.quality.bestShot (or faces.quality with qualityMethod 1) in eventFields.
+  - operation: submitFrame
+    options:
+      - {name: sessionId, required: false, type: string, note: May be left out while exactly one session is open.}
+      - {name: frameSequence, required: false, type: int, note: Defaults to the previous frame plus one.}
+      - {name: timestampMs, required: false, type: int}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50}
+    note: Detects faces, matches them to tracks by box overlap, and returns each face with trackId, boundingBox, confidence, and the session's eventFields. The same faces go into a frame event.
+  - operation: readSessionEvents
+    options:
+      - {name: sessionId, required: false, type: string}
+      - {name: afterEventSequence, required: false, type: int, note: Defaults to the last event already read.}
+      - {name: limit, required: false, type: int, min: 1, max: 256, default: 64}
+    note: Event types are trackStarted, frame, trackEnded, and sessionFinished. The newest 256 events are kept; oldestEventSequence says where the kept events begin.
+  - operation: getBestShot
+    options:
+      - {name: sessionId, required: false, type: string}
+      - {name: trackId, required: true, type: string}
+    note: Returns the frame and box where the track scored its highest bestShot. ix_face_best_shot with the same sessionId and trackId copies that face crop as RGB.
+mobileOptions:
+  - operation: detectFaces
+    pipelines: [mobile.inspect.v1, mobile.capture.v1]
+    options:
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+      - {name: precision, required: false, type: float, min: 0, max: 1, default: 0.5}
+      - {name: filterThreshold, required: false, type: float, min: 0, max: 1, default: 0.5}
+      - {name: autoOrient, required: false, type: bool, default: true}
+    fields:
+      default: [faces.boundingBox]
+  - operation: getFaceLandmarks
+    pipeline: mobile.inspect.v1
+    options:
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      default: [faces.boundingBox, faces.landmarks]
+    note: The result is the mobile.29 point set with a presence score.
+  - operation: estimateAge
+    pipeline: mobile.inspect.v1
+    options:
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    note: estimatedAgeYears is the largest face. Each entry in faces carries its own estimatedAgeYears.
+  - operation: getFaceAttributes
+    pipeline: mobile.inspect.v1
+    options:
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      required: true
+      values: [faces.attributes, faces.attributes.age, faces.attributes.gender, faces.attributes.ethnicity, faces.attributes.smile, faces.attributes.eyesOpen, faces.attributes.headwear, faces.attributes.glasses, faces.attributes.facialHair, faces.attributes.hairType, faces.attributes.hairColor]
+      note: Only the named attributes are returned, and only their networks run. age, gender, and ethnicity share the demographics network; headwear, glasses, facialHair, hairType, and hairColor share the appearance network; smile and eyesOpen each have their own. age, gender, and ethnicity also need their license bits.
+  - operation: assessFaceQuality
+    pipeline: mobile.inspect.v1
+    options:
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      default: [faces.headPose, faces.quality]
+      values: [faces.boundingBox, faces.headPose, faces.quality, faces.quality.bestShot, faces.quality.occludedZones]
+    note: With no quality field, returns headPose and quality (bestShot, occludedZones) for every face. faces.headPose runs the head-angle network, faces.quality.bestShot the best-shot network, and faces.quality.occludedZones the occlusion network; only the named ones run.
+  - operation: estimateHeadPose
+    pipeline: mobile.inspect.v1
+    options:
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      default: [faces.headPose]
+  - operation: extractFaceTemplate
+    pipeline: mobile.verify.v1
+    options:
+      - {name: role, required: true, values: [probe, enrollment]}
+      - {name: purpose, required: true, type: string}
+  - operation: compareFaces
+    pipeline: mobile.verify.v1
+    options:
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      default: [similarityScore]
+  - operation: verifyFace
+    pipeline: mobile.verify.v1
+    options:
+      - {name: policy, required: true, type: string}
+      - {name: threshold, required: false, type: float, min: 0, max: 1, default: 0.7}
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      default: [decision]
+      values: [decision, similarityScore]
+    note: Same pairing as the server. The best pair sets decision and similarityScore, and pairs lists every pair.
+  - operation: detectPresentationAttack
+    pipeline: mobile.pad.v1
+    options:
+      - {name: policy, required: true, type: string}
+      - {name: domain, required: false, values: [general, desktop], default: general}
+      - {name: faceSelection, required: false, values: [all, largest], default: all, note: all uses every detected face. largest keeps the single largest face.}
+      - {name: maxFaces, required: false, type: int, min: 1, max: 50, default: 10}
+    fields:
+      values: [score]
+      note: decision is rejected on mobile.pad.v1.
+    note: score and faceId describe the largest face. faces holds each face with its own score.
+  - operation: startSession
+    pipeline: mobile.capture.v1
+    options:
+      - {name: eventFields, required: false, type: "string[]", default: [faces.boundingBox, faces.quality.bestShot], note: "Any of faces.boundingBox, faces.headPose, faces.quality, faces.quality.bestShot, faces.quality.occludedZones, faces.attributes, and faces.attributes.<name>. Each frame runs only these networks."}
+      - {name: trackMaxMissedFrames, required: false, type: int, min: 0, max: 1000, default: 10}
+    note: One session at a time; startSession replaces the previous one. sessionId may be left out of the later calls.
+  - operation: submitFrame
+    pipeline: mobile.capture.v1
+    options:
+      - {name: frameSequence, required: false, type: int}
+      - {name: timestampMs, required: false, type: int}
+    note: Returns each face with trackId, boundingBox, confidence, and the session's eventFields, and records a frame event.
+  - operation: readSessionEvents
+    pipeline: mobile.capture.v1
+    options:
+      - {name: afterEventSequence, required: false, type: int, note: Defaults to the last event already read.}
+      - {name: limit, required: false, type: int, min: 1, max: 256, default: 64}
+  - operation: getBestShot
+    pipeline: mobile.capture.v1
+    options:
+      - {name: trackId, required: true, type: string}
+    note: ix_face_best_shot with a trackId copies that track's best face crop; without one it copies the whole frame with the session's best score.

@@ -1,0 +1,8 @@
+{
+  "schema": "ix.face/1",
+  "operation": "finishSession",
+  "input": {
+    "sessionId": "sess-1",
+    "drain": true
+  }
+}

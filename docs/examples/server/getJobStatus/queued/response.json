@@ -1,0 +1,20 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getJobStatus",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-getJobStatus",
+    "requestId": "r-getJobStatus",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.onboard.method3.v1"
+  },
+  "result": {
+    "state": "running",
+    "completed": 0,
+    "total": 1,
+    "expiresAt": "2026-12-17T00:10:00Z"
+  },
+  "error": null
+}

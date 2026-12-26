@@ -1,0 +1,20 @@
+{
+  "schema": "ix.face/1",
+  "operation": "searchFaces",
+  "input": {
+    "probe": {
+      "subject": {
+        "image": {
+          "part": "selfie"
+        }
+      }
+    },
+    "galleryId": "visitors"
+  },
+  "options": {
+    "revision": "r2",
+    "topK": 5,
+    "rankBy": "similarity",
+    "policy": "verify.selfie.v1"
+  }
+}

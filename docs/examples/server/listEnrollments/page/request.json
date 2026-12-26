@@ -1,0 +1,8 @@
+{
+  "schema": "ix.face/1",
+  "operation": "listEnrollments",
+  "input": {
+    "galleryId": "visitors",
+    "limit": 50
+  }
+}

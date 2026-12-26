@@ -1,0 +1,3 @@
+sdk: sdk.assessFaceQuality(photoBytes, fields: ["faces.quality.eyesClosed"])
+http: POST /api/face/v1/faces/quality  Authorization: Bearer $FACE_TOKEN
+note: Only the eye-closeness model runs, on the 29-point landmarks. Each faces.quality.<measure> field runs its own model: bestShot, blurriness, exposure, eyesClosed, occludedZones, and angles for qualityMethod 1; blur, brightness, and noise for qualityMethod 2.

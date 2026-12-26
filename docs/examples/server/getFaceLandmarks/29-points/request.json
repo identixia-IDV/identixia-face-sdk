@@ -1,0 +1,15 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getFaceLandmarks",
+  "input": {
+    "image": {
+      "part": "photo"
+    }
+  },
+  "options": {
+    "landmarkScheme": "server.29"
+  },
+  "fields": [
+    "faces.landmarks"
+  ]
+}

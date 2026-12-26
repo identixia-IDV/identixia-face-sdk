@@ -1,0 +1,2 @@
+sdk: sdk.detectDeepfake(photoBytes, mode: "frame", policy: "deepfake.v1")
+http: POST /api/face/v1/liveness/deepfake  Authorization: Bearer $FACE_TOKEN

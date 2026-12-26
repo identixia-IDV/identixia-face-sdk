@@ -1,0 +1,2 @@
+sdk: sdk.detectFaces(photoBytes, fields: ["faces.boundingBox"])
+note: Same bytes as the server blank fixture. Open mobile.inspect.v1 or mobile.capture.v1.

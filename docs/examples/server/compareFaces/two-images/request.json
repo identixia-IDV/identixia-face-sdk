@@ -1,0 +1,20 @@
+{
+  "schema": "ix.face/1",
+  "operation": "compareFaces",
+  "input": {
+    "probe": {
+      "subject": {
+        "image": {
+          "part": "selfie"
+        }
+      }
+    },
+    "reference": {
+      "subject": {
+        "image": {
+          "part": "portrait"
+        }
+      }
+    }
+  }
+}

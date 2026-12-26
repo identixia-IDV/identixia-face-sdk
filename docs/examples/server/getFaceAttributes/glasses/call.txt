@@ -1,0 +1,3 @@
+sdk: sdk.getFaceAttributes(photoBytes, fields: ["faces.attributes.glasses"])
+http: POST /api/face/v1/faces/attributes  Authorization: Bearer $FACE_TOKEN
+note: One listed attribute runs the detector and that attribute's own model. glasses, facialHair, hairColor, hairType, and headwear are separate models. The parent path faces.attributes runs the whole set. Gender and ethnicity run only when named and the license allows them. attributeMethod 1 reads glasses, facialHair, hairColor, hairType, and headwear from one shared network. Eye closure is eyesClosed in quality method 1.

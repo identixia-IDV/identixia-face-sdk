@@ -1,0 +1,8 @@
+{
+  "schema": "ix.face/1",
+  "operation": "readJobResults",
+  "input": {
+    "jobId": "job-1",
+    "limit": 20
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "ix.face/1",
+  "operation": "cancelJob",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-cancelJob",
+    "requestId": "r-cancelJob",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.onboard.method3.v1"
+  },
+  "result": {
+    "cancelled": true,
+    "state": "cancelled"
+  },
+  "error": null
+}

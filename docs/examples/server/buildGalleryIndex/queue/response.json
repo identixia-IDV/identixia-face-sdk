@@ -1,0 +1,18 @@
+{
+  "schema": "ix.face/1",
+  "operation": "buildGalleryIndex",
+  "metadata": {
+    "status": 0,
+    "state": "accepted",
+    "executionId": "e-buildGalleryIndex",
+    "requestId": "r-buildGalleryIndex",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.identity.method3.v1"
+  },
+  "result": {
+    "jobId": "job-idx",
+    "state": "queued"
+  },
+  "error": null
+}

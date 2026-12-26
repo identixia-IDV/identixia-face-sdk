@@ -1,0 +1,21 @@
+{
+  "schema": "ix.face/1",
+  "operation": "extractFaceTemplate",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-extractFaceTemplate",
+    "requestId": "r-extractFaceTemplate",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.verify.v1"
+  },
+  "result": {
+    "templateRef": "tpl-m1",
+    "formatId": "mobile.v5",
+    "modelRevision": "mobile.v5",
+    "dimensions": 256,
+    "role": "probe"
+  },
+  "error": null
+}

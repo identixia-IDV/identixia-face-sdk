@@ -1,0 +1,25 @@
+{
+  "schema": "ix.face/1",
+  "operation": "assessLiveness",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-assessLiveness",
+    "requestId": "r-assessLiveness",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.liveness.temporal.v1"
+  },
+  "result": {
+    "decision": {
+      "verdict": "<pass|fail|review>",
+      "policy": "<policy>"
+    },
+    "checks": [
+      {
+        "name": "temporal"
+      }
+    ]
+  },
+  "error": null
+}

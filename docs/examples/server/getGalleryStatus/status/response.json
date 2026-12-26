@@ -1,0 +1,21 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getGalleryStatus",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-getGalleryStatus",
+    "requestId": "r-getGalleryStatus",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.identity.method3.v1"
+  },
+  "result": {
+    "revision": "r2",
+    "state": "ready",
+    "formatId": "server3.identify.v1",
+    "count": 1,
+    "modelRevision": "server3.r1"
+  },
+  "error": null
+}

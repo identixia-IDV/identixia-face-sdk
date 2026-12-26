@@ -1,0 +1,29 @@
+{
+  "schema": "ix.face/1",
+  "operation": "startSession",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-startSession",
+    "requestId": "r-startSession",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.capture.v1"
+  },
+  "result": {
+    "sessionId": "sess-1",
+    "state": "open",
+    "effectiveConfig": {
+      "kind": "capture",
+      "eventFields": [
+        "faces.boundingBox",
+        "faces.attributes.gender",
+        "faces.attributes.smile",
+        "faces.quality.bestShot"
+      ],
+      "trackMaxMissedFrames": 10,
+      "bestShot": true
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,3 @@
+sdk: sdk.submitFrame(sessionId, frame)
+http: POST /api/face/execute  Authorization: Bearer $FACE_TOKEN
+note: Each face carries trackId, boundingBox, confidence, and the session's eventFields. A face keeps its trackId while its box overlaps the previous one. Native call is ix_face_session_push.

@@ -1,0 +1,2 @@
+sdk: sdk.describeCapability("face.detection")
+http: POST /api/face/v1/capabilities/describe  Authorization: Bearer $FACE_TOKEN

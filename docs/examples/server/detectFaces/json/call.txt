@@ -1,0 +1,3 @@
+sdk: sdk.detectFaces(photoBytes, maxFaces: 1, fields: ["faces.boundingBox"])
+http: POST /api/face/v1/faces/detect  Authorization: Bearer $FACE_TOKEN
+note: The base64 value is the blank fixture. An empty face list with status 0 is the outcome for that image.

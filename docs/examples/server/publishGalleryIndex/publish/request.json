@@ -1,0 +1,10 @@
+{
+  "schema": "ix.face/1",
+  "operation": "publishGalleryIndex",
+  "input": {
+    "galleryId": "visitors",
+    "expectedRevision": "r2",
+    "jobId": "job-idx"
+  },
+  "idempotencyKey": "publish-r2"
+}

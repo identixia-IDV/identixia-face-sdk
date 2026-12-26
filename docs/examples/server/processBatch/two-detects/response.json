@@ -1,0 +1,40 @@
+{
+  "schema": "ix.face/1",
+  "operation": "processBatch",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-processBatch",
+    "requestId": "r-processBatch",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.onboard.method3.v1"
+  },
+  "result": {
+    "items": [
+      {
+        "id": "a",
+        "result": {
+          "faces": [
+            {
+              "faceId": "f1",
+              "boundingBox": {
+                "x": "<pixels>",
+                "y": "<pixels>",
+                "width": "<pixels>",
+                "height": "<pixels>"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "b",
+        "result": {
+          "faces": []
+        }
+      }
+    ]
+  },
+  "error": null
+}

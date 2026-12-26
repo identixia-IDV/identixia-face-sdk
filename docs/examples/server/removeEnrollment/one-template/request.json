@@ -1,0 +1,10 @@
+{
+  "schema": "ix.face/1",
+  "operation": "removeEnrollment",
+  "input": {
+    "galleryId": "visitors",
+    "templateId": "tpl-1",
+    "expectedRevision": "r2"
+  },
+  "idempotencyKey": "remove-tpl-1"
+}

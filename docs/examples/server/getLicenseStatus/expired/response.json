@@ -1,0 +1,23 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getLicenseStatus",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-getLicenseStatus-expired",
+    "requestId": "r-getLicenseStatus-expired",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.onboard.method3.v1"
+  },
+  "result": {
+    "active": false,
+    "tier": "none",
+    "recognition": false,
+    "liveness": false,
+    "expiry": "2026-11-30",
+    "daysRemaining": -17,
+    "reason": "expired"
+  },
+  "error": null
+}

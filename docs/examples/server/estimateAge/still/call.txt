@@ -1,0 +1,2 @@
+sdk: sdk.estimateAge(photoBytes)
+http: POST /api/face/v1/age/estimate  Authorization: Bearer $FACE_TOKEN

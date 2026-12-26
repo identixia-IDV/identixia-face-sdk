@@ -1,0 +1,20 @@
+{
+  "schema": "ix.face/1",
+  "operation": "warmUp",
+  "input": {
+    "requests": [
+      {
+        "schema": "ix.face/1",
+        "operation": "detectFaces",
+        "input": {
+          "image": {
+            "part": "photo"
+          }
+        },
+        "fields": [
+          "faces.boundingBox"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+sdk: sdk.warmUp([detectRequest])
+note: POST /api/face/execute with this operation is refused. HTTP status 403, error.code forbidden.

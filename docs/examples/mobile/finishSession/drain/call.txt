@@ -1,0 +1,1 @@
+sdk: sdk.finishSession("sess-1", drain: true)

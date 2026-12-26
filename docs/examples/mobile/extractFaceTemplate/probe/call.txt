@@ -1,0 +1,2 @@
+sdk: sdk.extractFaceTemplate(photoBytes, role: "probe", purpose: "account.verification")
+note: This handle cannot be sent to a server3 compare.

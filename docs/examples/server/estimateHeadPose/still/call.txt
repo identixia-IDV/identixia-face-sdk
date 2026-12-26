@@ -1,0 +1,3 @@
+sdk: sdk.estimateHeadPose(photoBytes)
+http: POST /api/face/v1/faces/pose  Authorization: Bearer $FACE_TOKEN
+note: poseMethod 1, the default, is the head-angle network. poseMethod 2 is the regression pose model.

@@ -1,0 +1,2 @@
+sdk: sdk.assessFaceQuality(photoBytes)
+note: bestShot is the best-shot score. occludedZones lists covered zones, 0 to 23.

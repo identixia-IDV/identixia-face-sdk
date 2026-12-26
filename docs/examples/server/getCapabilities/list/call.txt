@@ -1,0 +1,3 @@
+sdk: sdk.getCapabilities()
+http: POST /api/face/v1/capabilities/list  Authorization: Bearer $FACE_TOKEN
+note: pipelines and operations are abbreviated. The runtime returns the installed pipelines and the operations the open pipeline runs.

@@ -1,0 +1,2 @@
+sdk: sdk.verifyFace(selfieBytes, portraitBytes, policy: "verify.selfie.v1", fields: ["decision"])
+note: The score is omitted because fields does not list it. The decision passes at a similarity of 0.7 unless threshold sets another value.

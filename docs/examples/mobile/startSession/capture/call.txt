@@ -1,0 +1,2 @@
+sdk: sdk.startSession(kind: "capture", eventFields: ["faces.boundingBox", "faces.attributes.gender", "faces.attributes.smile", "faces.quality.bestShot"])
+note: Open mobile.capture.v1. There is no HTTP route on the device. eventFields defaults to faces.boundingBox and faces.quality.bestShot, and each frame runs only the networks they need. One session at a time; startSession replaces the previous one.

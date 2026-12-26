@@ -1,0 +1,19 @@
+{
+  "schema": "ix.face/1",
+  "operation": "enrollFace",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-enrollFace",
+    "requestId": "r-enrollFace",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "face.identity.method3.v1"
+  },
+  "result": {
+    "subjectId": "person-1",
+    "templateId": "tpl-1",
+    "revision": "r2"
+  },
+  "error": null
+}

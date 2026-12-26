@@ -1,0 +1,2 @@
+sdk: sdk.assessFaceQuality(photoBytes, fields: ["faces.quality.bestShot"])
+note: Only the best-shot network runs. faces.headPose runs the head-angle network and faces.quality.occludedZones the occlusion network.

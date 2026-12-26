@@ -1,0 +1,32 @@
+{
+  "schema": "ix.face/1",
+  "operation": "getBestShot",
+  "metadata": {
+    "status": 0,
+    "state": "completed",
+    "executionId": "e-getBestShot",
+    "requestId": "r-getBestShot",
+    "timestamp": "2026-12-17T00:00:00Z",
+    "release": "face.2.0.0",
+    "pipeline": "mobile.capture.v1"
+  },
+  "result": {
+    "trackId": "track-1",
+    "bestFrameSequence": 1,
+    "boundingBox": {
+      "x": 241.81,
+      "y": 105.63,
+      "width": 95.83,
+      "height": 128.07
+    },
+    "bestShot": 0.945,
+    "quality": {
+      "bestShot": 0.945
+    },
+    "image": {
+      "width": 225,
+      "height": 257
+    }
+  },
+  "error": null
+}

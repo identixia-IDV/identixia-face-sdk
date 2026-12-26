@@ -1,0 +1,3 @@
+sdk: sdk.getFaceAttributes(photoBytes, fields: ["faces.attributes.age", "faces.attributes.gender", "faces.attributes.ethnicity", "faces.attributes.smile"])
+http: POST /api/face/v1/faces/attributes  Authorization: Bearer $FACE_TOKEN
+note: age, gender, and ethnicity are separate models, so each one can be requested alone. age is the same age model as estimateAge and faces.estimatedAgeYears, in years. smile is the emotion model's happiness probability and is true when it reaches 0.5; asking for smile and emotion together runs the emotion model once.

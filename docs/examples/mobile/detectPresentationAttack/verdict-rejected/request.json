@@ -1,0 +1,14 @@
+{
+  "schema": "ix.face/1",
+  "operation": "detectPresentationAttack",
+  "input": {
+    "subject": {
+      "image": {
+        "part": "photo"
+      }
+    }
+  },
+  "fields": [
+    "decision"
+  ]
+}
