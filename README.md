@@ -23,9 +23,9 @@ A license key is required to open the models.
 
 | Type | Family | Models |
 |---|---|---|
-| Full | Server | 48 models, 2.14 GB |
-| Liveness | Server | 30 models, 0.54 GB |
-| Recognition | Server | 40 models, 1.88 GB |
+| Full | Server | 59 models, 2.29 GB |
+| Liveness | Server | 35 models, 0.59 GB |
+| Recognition | Server | 51 models, 2.02 GB |
 | Full | Mobile, desktop, browser | 20 models, 39.7 MB |
 | Liveness | Mobile, desktop, browser | 15 models, 24.0 MB |
 | Recognition | Mobile, desktop, browser | 16 models, 25.7 MB |
