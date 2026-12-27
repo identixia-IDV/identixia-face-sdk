@@ -5,7 +5,7 @@
 | Variable | Meaning | Default |
 |---|---|---|
 | `IDENTIXIA_LIBRARY` | Path of the server library for this platform | the macOS arm64 library in the SDK |
-| `FACE_MODEL_ROOT` | Folder with the `.ixm` models, `catalog.json`, and `catalog.sig` | `models/` in the SDK |
+| `FACE_MODEL_ROOT` | Folder with the `.ixm` models and `catalog.ixm` | `models/` in the SDK |
 | `FACE_GRANT` | Wrapped model grant issued with the license | `grant.json` next to the SDK |
 | `FACE_LICENSE` | License key file | `license.txt` next to the SDK |
 | `FACE_TOKEN` | Bearer token clients must send. The service refuses to start without it | none |

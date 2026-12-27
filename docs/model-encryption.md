@@ -18,20 +18,21 @@ Each block is stored as the shortest of these lossless forms. Mode 0 is the raw 
 
 ## Names
 
-`<task>-<variant>-<version>.ixm`, lowercase. The server recognition extractor for this contract is `face-recognition-server-512d-family03-2.0.0.ixm`. The mobile extractor is `face-recognition-extractor-mobile-2.0.0.ixm`. A new byte sequence gets a new artifact id.
+`<group>/<group>-<edition><n>.ixm`, lowercase. The group is the task (`detection`, `landmarks`, `alignment`, `recognition`, `attributes`, `quality`, `eyes`, `age`, `deepfake`, `liveness`), the edition is `m` for on-device models and `s` for server models, and `n` numbers the files of a group. The server 512-d recognition extractor is `recognition/recognition-s3.ixm`; the mobile extractor is `recognition/recognition-m2.ixm`. The artifact id is the path without `.ixm`, then `@` and the release, such as `recognition/recognition-s3@2.0.0`. A new byte sequence gets a new artifact id.
 
 ## Layout
 
 ```text
 models/
-  catalog.json
-  catalog.sig
-  detection/face-detection-server-family01-2.0.0.ixm
-  recognition/face-recognition-server-512d-family03-2.0.0.ixm
-  recognition/face-recognition-alignment-server-family03-2.0.0.ixm
-  recognition/face-recognition-matching-server-512d-family03-2.0.0.ixm
+  catalog.ixm
+  detection/detection-s1.ixm
+  recognition/recognition-s3.ixm
+  recognition/recognition-s6.ixm
+  recognition/recognition-s9.ixm
 ```
 
-`catalog.json` records `modelId`, `artifactId`, `kind`, `path`, `ciphertextSha256`, `encryptionFormat` `ixm-envelope/2`, `sizePolicy` `adaptive-zstd-v1`, `sealedBytes`, and `keyId`. `catalog.sig` signs those bytes. The catalog does not contain the data key or the plaintext hash. A separate grant maps `keyId` to the data key and travels with the license. Decrypting a file does not authorize its use.
+Nothing else is in the folder: no plain catalog, signature, or configuration file. `catalog.ixm` is an `ixm-envelope/2` file with artifact id `catalog`, sealed with the catalog key, and lists the model files of this folder. Each entry has `modelId`, `artifactId`, `kind`, `path`, `ciphertextSha256`, `encryptionFormat` `ixm-envelope/2`, `sizePolicy` `adaptive-zstd-v1`, `sealedBytes`, and `keyId`. The grant that travels with the license carries the catalog key and maps each `keyId` to its data key, so the catalog and the models open only on the licensed device, app, or domain. The authentication tag of the envelope takes the place of a catalog signature. Decrypting a file does not authorize its use.
+
+The readable catalog stays with Identixia's release build and license generator. Pipeline settings such as crops and score fusion are compiled into the library.
 
 Measured sealed sizes: server 512-d extractor 1,180,928,949 bytes from 1,382,770,009; mobile recognition extractor 3,529,020 bytes from 4,158,752. Ship the files named by the installed pipelines. The older grouped AES-GCM-SIV packs are a different format and are rejected. HTTP clients and browser packages contain no `.ixm` files.

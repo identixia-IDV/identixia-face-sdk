@@ -74,6 +74,7 @@ Without an active license it returns `active: false` and a `reason`:
 | `sdk_not_licensed` | The key does not include the Face SDK | Request a Face SDK key |
 | `clock_rollback` | The device date is more than a day before the issue date | Correct the clock |
 | `expired` | The expiry date has passed | Renew |
+| `grant_locked` | `grant.json` was not issued for this machine, app id, or domain | Install the `grant.json` that came with this key |
 | `instance_limit` | `maxInstances` processes already hold the key | Stop a process or raise the limit |
 
 A refused key never replaces an active one. When the expiry date passes while the SDK is running, the license turns inactive with `expired`, and every operation except licensing calls fails with `not_licensed`.

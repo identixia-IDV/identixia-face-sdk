@@ -10,21 +10,21 @@ rule: >
 pipelines:
   - id: mobile.inspect.v1
     product: on-device inspection
-    detector: {source: detection/face_detector, input: 512, precision: detection/thresholds.bin, filter: detection/filter, orientation: detection/orientation}
-    landmarks: {scheme: mobile.29, source: landmarks/landmarks, presence: landmarks/presence}
+    detector: {source: detection/detection-m1, input: 512, precision: detection/detection-m4, filter: detection/detection-m2, orientation: detection/detection-m3}
+    landmarks: {scheme: mobile.29, source: landmarks/landmarks-m1, presence: landmarks/landmarks-m2}
     attributes:
-      demographics: {source: attributes/demographics, fields: [age, gender, ethnicity]}
-      appearance: {source: attributes/appearance, fields: [headwear, glasses, facialHair, hairType, hairColor]}
-      smile: attributes/smile
-      eyesOpen: eyes/eye_openness
-    quality: {bestShot: quality/best_shot, headPose: quality/head_angles, occlusion: quality/occlusion}
-    age: attributes/demographics
+      demographics: {source: attributes/attributes-m1, fields: [age, gender, ethnicity]}
+      appearance: {source: attributes/attributes-m2, fields: [headwear, glasses, facialHair, hairType, hairColor]}
+      smile: attributes/attributes-m3
+      eyesOpen: eyes/eyes-m1
+    quality: {bestShot: quality/quality-m1, headPose: quality/quality-m2, occlusion: quality/quality-m3}
+    age: attributes/attributes-m1
     operations: [detectFaces, getFaceLandmarks, estimateAge, getFaceAttributes, assessFaceQuality, estimateHeadPose]
 
   - id: mobile.verify.v1
     product: on-device 1:1
     operations: [extractFaceTemplate, compareFaces, verifyFace]
-    recognition: {align: recognition/align, extractor: recognition/extractor, matcher: recognition/matcher.bin}
+    recognition: {align: recognition/recognition-m1, extractor: recognition/recognition-m2, matcher: recognition/recognition-m3}
     template: {formatId: mobile.v5, dimensions: 256}
     policy: verify.selfie.v1
     threshold: 0.7
@@ -32,7 +32,7 @@ pipelines:
   - id: mobile.pad.v1
     product: presentation-attack observation
     operation: detectPresentationAttack
-    models: {detector: liveness/detector, compute: [pad_a1, pad_b, pad_c1], fuse: linear}
+    models: {detector: liveness/liveness-m1, compute: [liveness/liveness-m2, liveness/liveness-m3, liveness/liveness-m4], fuse: linear}
     result: score
 
   - id: mobile.capture.v1

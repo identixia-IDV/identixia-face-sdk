@@ -20,7 +20,7 @@ Serve from your site:
 | Path | Contents |
 |---|---|
 | `wasm/<build>/identixia_face.mjs`, `identixia_face.wasm` | The engine. Bundlers that understand `new URL(..., import.meta.url)` copy them; otherwise copy the folder and pass `wasmUrl` |
-| `models/` | The product type's `.ixm` files with `catalog.json` and `catalog.sig` |
+| `models/` | The product type's `.ixm` files with `catalog.ixm` |
 | `grant.json` | The model grant |
 | `license.txt` | Your domain-bound key (or pass `license` as a string) |
 

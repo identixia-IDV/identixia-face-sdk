@@ -16,7 +16,7 @@
 
 **`compareFaces` fails with `template_incompatible`.** The templates come from different families: a phone template (`mobile.v5`) cannot be compared with a server template (`server3.identify.v1`). Extract both on the same side.
 
-**An operation fails with `inference` and "model file or data key is missing".** The product type does not ship a model the operation needs, or the model folder is incomplete. Check `models.path` (or `modelRoot`) and that `catalog.json` and `catalog.sig` are present.
+**An operation fails with `inference` and "model file or data key is missing".** The product type does not ship a model the operation needs, or the model folder is incomplete. Check `models.path` (or `modelRoot`) and that `catalog.ixm` is present.
 
 **Activation fails with `grant_locked`.** `grant.json` was not issued for this machine, app id, or domain. Use the grant that came with this license.
 

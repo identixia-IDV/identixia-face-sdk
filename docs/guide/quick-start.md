@@ -4,7 +4,7 @@ Every path below ends with the same call: detect faces, then verify that two pho
 
 ## HTTP service
 
-1. Unpack the SDK archive for your platform. It holds `lib/<platform>/`, `models/`, `service/`, and `docs/`.
+1. Download the SDK files for your platform from `https://downloads.identixia.com/facesdk/2.0.1/`, or unpack the zip Identixia sent for your license. The tree holds `lib/<platform>/`, `models/`, `service/`, and `docs/`.
 2. Put your `license.txt` and `grant.json` next to the SDK, or point `FACE_LICENSE` and `FACE_GRANT` at them.
 3. Start the service:
 
@@ -72,10 +72,10 @@ dependencyResolutionManagement {
 `app/build.gradle`:
 
 ```groovy
-implementation "com.identixia:face-ui:2.0.0"    // ready screens; brings face-kit and face-sdk-core
+implementation "com.identixia:face-ui:2.0.1"    // ready screens; brings com.identixia:face-kit and com.identixia:face-sdk-core
 ```
 
-Put `config.yaml` (with `models.path` naming your model folder), `license.txt`, and `grant.json` in the app module; the evaluation products show the Gradle task that copies them and the edition's models into the app's assets. Then:
+Put `config.yaml` (with `models.path` naming your model folder), `license.txt`, and `grant.json` in the app module. Download the edition's models from `https://downloads.identixia.com/facesdk/2.0.1/models/` or from the zip Identixia sent. The evaluation products show the Gradle task that copies them into the app's assets. Then:
 
 ```kotlin
 FaceEngine.init(applicationContext)
@@ -89,7 +89,7 @@ val match = FaceEngine.call("verifyFace", mapOf("input" to mapOf(
 
 ## iOS and macOS
 
-Xcode, File > Add Package Dependencies: `https://github.com/identixia-IDV/identixia-face-apple` from `2.0.0`. Add `IdentixiaFaceKit` (and `IdentixiaFaceUI` for the screens). Add `config.yaml`, `license.txt`, `grant.json`, and the models to the app bundle, and `NSCameraUsageDescription` to `Info.plist`.
+Xcode, File > Add Package Dependencies: `https://github.com/identixia-IDV/identixia-face-apple` from `2.0.1`. Add `IdentixiaFaceKit` (and `IdentixiaFaceUI` for the screens). Add `config.yaml`, `license.txt`, `grant.json`, and the models to the app bundle, and `NSCameraUsageDescription` to `Info.plist`. Download the models from `https://downloads.identixia.com/facesdk/2.0.1/models/` or from the zip Identixia sent.
 
 ```swift
 import IdentixiaFaceKit
@@ -117,7 +117,7 @@ const photo = { bytes: new Uint8Array(await file.arrayBuffer()) };
 const faces = await engine.call("detectFaces", { input: { image: photo } });
 ```
 
-Serve the models, `grant.json`, and the license from your site. See [Web](web.md) for builds, headers, and caching.
+Download the models from `https://downloads.identixia.com/facesdk/2.0.1/models/`, then serve those files, `grant.json`, and the license from your site. See [Web](web.md) for builds, headers, and caching.
 
 ## Evaluation products
 

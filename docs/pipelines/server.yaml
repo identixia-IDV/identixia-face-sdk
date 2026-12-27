@@ -33,16 +33,16 @@ pipelines:
     tier: [recognition, recognition+liveness, full]
     product: inspection
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
-      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
-      attributes: {method: 2, graph: separate, source: attributes/appearance/method2, fields: [glasses, facialHair, hairColor, hairType, headwear]}
-      smile: {source: attributes/emotion, class: happiness}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: landmarks/landmarks-s2}
+      attributes: {method: 2, graph: separate, source: [attributes/attributes-s2, attributes/attributes-s3, attributes/attributes-s4, attributes/attributes-s5, attributes/attributes-s6], fields: [glasses, facialHair, hairColor, hairType, headwear]}
+      smile: {source: attributes/attributes-s7, class: happiness}
       quality:
-        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
-        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+        - {method: 1, source: [quality/quality-s1, quality/quality-s2, quality/quality-s3, quality/quality-s4, quality/quality-s5, quality/quality-s6, quality/quality-s7], measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: landmarks/landmarks-s1}}
+        - {method: 2, source: quality/quality-s9, measures: [sharpness, brightness, noise]}
       pose:
-        - {method: 1, default: true, source: quality/method1/head_angles.onnx}
-        - {method: 2, source: quality/method2/head_pose.onnx}
+        - {method: 1, default: true, source: quality/quality-s6}
+        - {method: 2, source: quality/quality-s8}
       age: server
     operations: [detectFaces, analyzeFaces, getFaceLandmarks, estimateHeadPose, assessFaceQuality, getFaceAttributes, estimateAge, cropFace]
     run: analyzeFaces returns every field the caller names
@@ -51,16 +51,16 @@ pipelines:
     tier: [recognition, recognition+liveness, full]
     product: inspection
     methods:
-      detection: {method: 2, source: face_detection/method2, precision: face_detection/method2/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
-      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
-      attributes: {method: 2, graph: separate, source: attributes/appearance/method2, fields: [glasses, facialHair, hairColor, hairType, headwear]}
-      smile: {source: attributes/emotion, class: happiness}
+      detection: {method: 2, source: detection/detection-s2, precision: detection/detection-s5, filter: detection/detection-s7, orientation: detection/detection-s8}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: landmarks/landmarks-s2}
+      attributes: {method: 2, graph: separate, source: [attributes/attributes-s2, attributes/attributes-s3, attributes/attributes-s4, attributes/attributes-s5, attributes/attributes-s6], fields: [glasses, facialHair, hairColor, hairType, headwear]}
+      smile: {source: attributes/attributes-s7, class: happiness}
       quality:
-        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
-        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+        - {method: 1, source: [quality/quality-s1, quality/quality-s2, quality/quality-s3, quality/quality-s4, quality/quality-s5, quality/quality-s6, quality/quality-s7], measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: landmarks/landmarks-s1}}
+        - {method: 2, source: quality/quality-s9, measures: [sharpness, brightness, noise]}
       pose:
-        - {method: 1, default: true, source: quality/method1/head_angles.onnx}
-        - {method: 2, source: quality/method2/head_pose.onnx}
+        - {method: 1, default: true, source: quality/quality-s6}
+        - {method: 2, source: quality/quality-s8}
       age: server
     operations: [detectFaces, analyzeFaces, getFaceLandmarks, estimateHeadPose, assessFaceQuality, getFaceAttributes, estimateAge, cropFace]
 
@@ -68,16 +68,16 @@ pipelines:
     tier: [recognition, recognition+liveness, full]
     product: inspection
     methods:
-      detection: {method: 3, source: face_detection/method3, precision: face_detection/method3/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
-      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
-      attributes: {method: 2, graph: separate, source: attributes/appearance/method2, fields: [glasses, facialHair, hairColor, hairType, headwear]}
-      smile: {source: attributes/emotion, class: happiness}
+      detection: {method: 3, source: detection/detection-s3, precision: detection/detection-s6, filter: detection/detection-s7, orientation: detection/detection-s8}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: landmarks/landmarks-s2}
+      attributes: {method: 2, graph: separate, source: [attributes/attributes-s2, attributes/attributes-s3, attributes/attributes-s4, attributes/attributes-s5, attributes/attributes-s6], fields: [glasses, facialHair, hairColor, hairType, headwear]}
+      smile: {source: attributes/attributes-s7, class: happiness}
       quality:
-        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
-        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+        - {method: 1, source: [quality/quality-s1, quality/quality-s2, quality/quality-s3, quality/quality-s4, quality/quality-s5, quality/quality-s6, quality/quality-s7], measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: landmarks/landmarks-s1}}
+        - {method: 2, source: quality/quality-s9, measures: [sharpness, brightness, noise]}
       pose:
-        - {method: 1, default: true, source: quality/method1/head_angles.onnx}
-        - {method: 2, source: quality/method2/head_pose.onnx}
+        - {method: 1, default: true, source: quality/quality-s6}
+        - {method: 2, source: quality/quality-s8}
       age: server
     operations: [detectFaces, analyzeFaces, getFaceLandmarks, estimateHeadPose, assessFaceQuality, getFaceAttributes, estimateAge, cropFace]
 
@@ -85,14 +85,14 @@ pipelines:
     tier: [recognition, recognition+liveness, full]
     product: inspection
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
-      landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}
-      attributes: {method: 1, graph: shared, source: attributes/appearance/method1}
-      smile: {source: attributes/emotion, class: happiness}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
+      landmarks: {method: 1, kind: regression, scheme: server.29, source: landmarks/landmarks-s1}
+      attributes: {method: 1, graph: shared, source: attributes/attributes-s1}
+      smile: {source: attributes/attributes-s7, class: happiness}
       quality:
-        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
-        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
-      pose: {method: 1, source: quality/method1/head_angles.onnx}
+        - {method: 1, source: [quality/quality-s1, quality/quality-s2, quality/quality-s3, quality/quality-s4, quality/quality-s5, quality/quality-s6, quality/quality-s7], measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: landmarks/landmarks-s1}}
+        - {method: 2, source: quality/quality-s9, measures: [sharpness, brightness, noise]}
+      pose: {method: 1, source: quality/quality-s6}
       age: server
     operations: [detectFaces, analyzeFaces, getFaceLandmarks, estimateHeadPose, assessFaceQuality, getFaceAttributes, estimateAge, cropFace]
 
@@ -100,10 +100,10 @@ pipelines:
     tier: [recognition, recognition+liveness, full]
     product: identity
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
-      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
-      quality: {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
-      recognition: {method: 1, source: recognition/method1, files: [align.onnx, model.onnx, matcher.bin], align: 112, normalization: "(x-127.5)/128", template: {formatId: server1.identify.v1, revision: server1.r1, dimensions: 256, scale: server1.curve.1}}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: landmarks/landmarks-s2}
+      quality: {method: 2, source: quality/quality-s9, measures: [sharpness, brightness, noise]}
+      recognition: {method: 1, source: recognition/recognition-s1, files: [recognition/recognition-s4, recognition/recognition-s1, recognition/recognition-s7], align: 112, normalization: "(x-127.5)/128", template: {formatId: server1.identify.v1, revision: server1.r1, dimensions: 256, scale: server1.curve.1}}
     operations: [detectFaces, assessFaceQuality, extractFaceTemplate, compareFaces, verifyFace, searchFaces, identifyFace, enrollFace, createGallery, listEnrollments, removeEnrollment, buildGalleryIndex, publishGalleryIndex, getGalleryStatus, deleteGallery]
     flows:
       verify: [detectFaces, assessFaceQuality, verifyFace]
@@ -115,10 +115,10 @@ pipelines:
     tier: [recognition, recognition+liveness, full]
     product: identity
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
-      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
-      quality: {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
-      recognition: {method: 2, source: recognition/method2, files: [align.onnx, model.onnx, matcher.bin], align: 196, normalization: ImageNet, template: {formatId: server2.identify.v1, revision: server2.r1, dimensions: 384, scale: server2.curve.1}}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: landmarks/landmarks-s2}
+      quality: {method: 2, source: quality/quality-s9, measures: [sharpness, brightness, noise]}
+      recognition: {method: 2, source: recognition/recognition-s2, files: [recognition/recognition-s5, recognition/recognition-s2, recognition/recognition-s8], align: 196, normalization: ImageNet, template: {formatId: server2.identify.v1, revision: server2.r1, dimensions: 384, scale: server2.curve.1}}
     operations: [detectFaces, assessFaceQuality, extractFaceTemplate, compareFaces, verifyFace, searchFaces, identifyFace, enrollFace, createGallery, listEnrollments, removeEnrollment, buildGalleryIndex, publishGalleryIndex, getGalleryStatus, deleteGallery]
     flows:
       verify: [detectFaces, assessFaceQuality, verifyFace]
@@ -130,10 +130,10 @@ pipelines:
     tier: [recognition, recognition+liveness, full]
     product: identity
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
-      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: face_landmarks/method2}
-      quality: {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
-      recognition: {method: 3, source: recognition/method3, files: [align.onnx, model.onnx, matcher.bin], align: 196, normalization: "(x-127.5)/128", template: {formatId: server3.identify.v1, revision: server3.r1, dimensions: 512, scale: server3.curve.1}}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
+      landmarks: {method: 2, kind: heatmap, scheme: server.29, source: landmarks/landmarks-s2}
+      quality: {method: 2, source: quality/quality-s9, measures: [sharpness, brightness, noise]}
+      recognition: {method: 3, source: recognition/recognition-s3, files: [recognition/recognition-s6, recognition/recognition-s3, recognition/recognition-s9], align: 196, normalization: "(x-127.5)/128", template: {formatId: server3.identify.v1, revision: server3.r1, dimensions: 512, scale: server3.curve.1}}
     operations: [detectFaces, assessFaceQuality, extractFaceTemplate, compareFaces, verifyFace, searchFaces, identifyFace, enrollFace, createGallery, listEnrollments, removeEnrollment, buildGalleryIndex, publishGalleryIndex, getGalleryStatus, deleteGallery]
     flows:
       verify: [detectFaces, assessFaceQuality, verifyFace]
@@ -145,15 +145,15 @@ pipelines:
     tier: [liveness, recognition+liveness, full]
     product: passive liveness
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
       pad: still
       deepfake: {score: deepfake, direction: higher}
       quality:
-        - {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: face_landmarks/method1}}
-        - {method: 2, source: quality/method2, measures: [sharpness, brightness, noise]}
+        - {method: 1, source: [quality/quality-s1, quality/quality-s2, quality/quality-s3, quality/quality-s4, quality/quality-s5, quality/quality-s6, quality/quality-s7], measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles], landmarks: {method: 1, kind: regression, scheme: server.29, source: landmarks/landmarks-s1}}
+        - {method: 2, source: quality/quality-s9, measures: [sharpness, brightness, noise]}
       pose:
-        - {method: 1, default: true, source: quality/method1/head_angles.onnx}
-        - {method: 2, source: quality/method2/head_pose.onnx}
+        - {method: 1, default: true, source: quality/quality-s6}
+        - {method: 2, source: quality/quality-s8}
     operations: [detectFaces, detectPresentationAttack, detectDeepfake, assessFaceQuality, estimateHeadPose, assessLiveness]
     flows:
       still: [detectPresentationAttack, detectDeepfake, assessFaceQuality, estimateHeadPose, assessLiveness]
@@ -170,9 +170,9 @@ pipelines:
     tier: [recognition+liveness, full]
     product: kyc
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
       recognition: {method: 1, template: {formatId: server1.identify.v1, revision: server1.r1, dimensions: 256, scale: server1.curve.1}}
-      quality: {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
+      quality: {method: 1, source: [quality/quality-s1, quality/quality-s2, quality/quality-s3, quality/quality-s4, quality/quality-s5, quality/quality-s6, quality/quality-s7], measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
       deepfake: {score: deepfake, direction: higher}
       pad: still
     operations: [detectPresentationAttack, detectDeepfake, assessFaceQuality, verifyFace, runWorkflow]
@@ -187,9 +187,9 @@ pipelines:
     tier: [recognition+liveness, full]
     product: kyc
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
       recognition: {method: 2, template: {formatId: server2.identify.v1, revision: server2.r1, dimensions: 384, scale: server2.curve.1}}
-      quality: {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
+      quality: {method: 1, source: [quality/quality-s1, quality/quality-s2, quality/quality-s3, quality/quality-s4, quality/quality-s5, quality/quality-s6, quality/quality-s7], measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
       deepfake: {score: deepfake, direction: higher}
       pad: still
     operations: [detectPresentationAttack, detectDeepfake, assessFaceQuality, verifyFace, runWorkflow]
@@ -204,9 +204,9 @@ pipelines:
     tier: [recognition+liveness, full]
     product: kyc
     methods:
-      detection: {method: 1, source: face_detection/method1, precision: face_detection/method1/precision.bin, filter: face_detection/filter, orientation: face_detection/orientation/method1}
+      detection: {method: 1, source: detection/detection-s1, precision: detection/detection-s4, filter: detection/detection-s7, orientation: detection/detection-s8}
       recognition: {method: 3, template: {formatId: server3.identify.v1, revision: server3.r1, dimensions: 512, scale: server3.curve.1}}
-      quality: {method: 1, source: quality/method1, measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
+      quality: {method: 1, source: [quality/quality-s1, quality/quality-s2, quality/quality-s3, quality/quality-s4, quality/quality-s5, quality/quality-s6, quality/quality-s7], measures: [bestShot, blurriness, exposure, eyesClosed, occludedZones, angles]}
       deepfake: {score: deepfake, direction: higher}
       pad: still
     operations: [detectPresentationAttack, detectDeepfake, assessFaceQuality, verifyFace, runWorkflow]

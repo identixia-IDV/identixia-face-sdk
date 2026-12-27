@@ -21,9 +21,9 @@
 
 | Delivery | Contents | For |
 |---|---|---|
-| Native SDK archive | Libraries for macOS (arm64, x86_64), Linux (x86_64, aarch64), Windows (x64, arm64), Android (arm64-v8a, armeabi-v7a, x86_64), iOS (device and simulator), and WebAssembly; the C header; bindings for Python, Node.js, Go, Java, C#, PHP, C++, Swift, Objective-C, Dart, and more; sealed models | Any integration |
+| Native SDK files | Libraries for macOS (arm64, x86_64), Linux (x86_64, aarch64), Windows (x64, arm64), Android (arm64-v8a, armeabi-v7a, x86_64), iOS (device and simulator), and WebAssembly; the C header; bindings for Python, Node.js, Go, Java, C#, PHP, C++, Swift, Objective-C, Dart, and more; sealed models. Download from `https://downloads.identixia.com/facesdk/2.0.1/` or from the zip Identixia sends for the license | Any integration |
 | HTTP service | A ready service with the same routes in FastAPI, Express, Gin, ASP.NET Core, Spring Boot, and Laravel | Server deployments |
-| Android packages (Maven) | `com.identixia:face-sdk-core`, `face-kit` (engine, camera capture, gallery, active liveness), `face-ui` (ready screens) | Android apps |
+| Android packages (Maven) | `com.identixia:face-sdk-core`, `com.identixia:face-kit` (engine, camera capture, gallery, active liveness), `com.identixia:face-ui` (ready screens) | Android apps |
 | Apple packages (Swift Package Manager) | `IdentixiaFaceKit` and `IdentixiaFaceUI` | iOS and macOS apps |
 | Web packages (npm) | `@identixia/face-kit` and `@identixia/face-ui` with four WebAssembly builds | Browser apps |
 | Evaluation products | Ready-to-run products in three types (Full, Liveness, Recognition): a web service, desktop apps, browser apps, and mobile apps for Android, iOS, Flutter, React Native, Ionic, Capacitor, and .NET MAUI | Trying the SDK before integrating |

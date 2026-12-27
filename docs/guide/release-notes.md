@@ -12,7 +12,7 @@
 - **License format 2.** Keys are signed with Ed25519, so the library holds no secret that could issue keys. Desktop and server keys bind to a hashed machine id and refuse machines without one. Android keys bind to package names, iOS keys to bundle ids, and web keys to domains. Keys can allow or deny containers and virtual machines and limit concurrent processes. Seventeen precise rejection reasons.
 - **Faster devices.** Android, iOS, and WebAssembly run the models through XNNPACK: on-device verification and presentation-attack detection are substantially faster than in 1.x on the same hardware class.
 - **Thread setting.** `threads` (1 to 64) now sets the inference threads on every platform; the HTTP services read `FACE_THREADS`.
-- **Packages.** Maven (`com.identixia:face-sdk-core`, `face-kit`, `face-ui`), Swift Package Manager (`IdentixiaFaceKit`, `IdentixiaFaceUI`), and npm.
+- **Packages.** Maven (`com.identixia:face-sdk-core`, `com.identixia:face-kit`, `com.identixia:face-ui`), Swift Package Manager (`IdentixiaFaceKit`, `IdentixiaFaceUI`), and npm (`@identixia/face-kit`, `@identixia/face-ui`).
 
 ### Changed
 

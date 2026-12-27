@@ -84,11 +84,12 @@ An app key has `"target": {"plat": "ANDROID", "ids": ["com.example.app"]}`; a we
 2. The Ed25519 signature verifies with the public key built into the library. Failure is `invalid_signature`.
 3. The payload has `"v": 2`. Failure is `license_version`.
 4. Apps and web: the machine code has an id (`no_app_id`, `no_domain`), `target.plat` equals this platform (`platform_denied`), and the id is in `target.ids` (`wrong_app`, `wrong_domain`).
-5. Desktop and server: the machine has a usable id (`no_machine_id`), the key is a desktop or server key (`platform_denied`), `target.fp` equals this machine's `fp` (`wrong_device`, compared in constant time), the platform is listed (`platform_denied`), a container is allowed (`docker_denied`), and a virtual machine is allowed (`vm_denied`).
+5. Desktop and server: the machine has a usable id (`no_machine_id`), the key is a desktop or server key (`platform_denied`), `target.fp` equals this machine's `fp` (`wrong_device`, compared in constant time), a container is allowed (`docker_denied`), the platform is listed (`platform_denied`; inside an allowed container `LINUX` counts), and a virtual machine is allowed (`vm_denied`).
 6. `sdks` contains the SDK that is activating. Failure is `sdk_not_licensed`.
 7. The device date is not more than one day before `issuedAt`. Failure is `clock_rollback`.
 8. `expiry` is `PERPETUAL`, or the current UTC date is on or before that date. Failure is `expired`.
-9. Desktop and server: fewer than `maxInstances` processes hold the key. Each process locks one slot, `identixia-<licenseId>-<n>.lock` in `/dev/shm` on Linux (else `/tmp`) and `/tmp` on macOS, or a `Global\identixia-<licenseId>-<n>` mutex on Windows. The operating system releases the slot when the process exits. Failure is `instance_limit`.
+9. When a model folder is open, `grant.json` opens on this machine, app, or domain and opens the sealed catalog. Failure is `grant_locked`; the models already open stay in use.
+10. Desktop and server: fewer than `maxInstances` processes hold the key. Each process locks one slot, `identixia-<licenseId>-<n>.lock` in `/dev/shm` on Linux (else `/tmp`) and `/tmp` on macOS, or a `Global\identixia-<licenseId>-<n>` mutex on Windows. The operating system releases the slot when the process exits. Failure is `instance_limit`.
 
 A failed activation leaves an already active license in place. Activation returns the same result as `getLicenseStatus`, with status `-7` on failure. When the expiry date passes while the SDK is running, the license becomes inactive with reason `expired`.
 
@@ -127,7 +128,7 @@ Limits that a license file alone cannot close:
 {"active":false,"tier":"none","recognition":false,"liveness":false,"expiry":"2026-11-30","daysRemaining":-17,"reason":"expired"}
 ```
 
-`reason` is `not_activated`, `malformed`, `license_version`, `invalid_signature`, `no_machine_id`, `no_app_id`, `no_domain`, `wrong_device`, `wrong_app`, `wrong_domain`, `platform_denied`, `docker_denied`, `vm_denied`, `sdk_not_licensed`, `clock_rollback`, `expired`, or `instance_limit`. `expiry` and `daysRemaining` are `null` unless the rejected token carried a date.
+`reason` is `not_activated`, `malformed`, `license_version`, `invalid_signature`, `no_machine_id`, `no_app_id`, `no_domain`, `wrong_device`, `wrong_app`, `wrong_domain`, `platform_denied`, `docker_denied`, `vm_denied`, `sdk_not_licensed`, `clock_rollback`, `expired`, `grant_locked`, or `instance_limit`. `expiry` and `daysRemaining` are `null` unless the rejected token carried a date.
 
 ## Issuing licenses
 

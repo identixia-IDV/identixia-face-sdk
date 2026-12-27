@@ -4,7 +4,7 @@ A language binding loads the SDK library from [sdk-libraries.md](../sdk-librarie
 
 `open` calls `ix_face_abi_version`, then `ix_face_create`. `execute` calls `ix_face_execute` and reads `ix_face_result_json`. `close` calls `ix_face_destroy`. A named call opens with `ix_face_open` and invokes one function per commercial operation.
 
-The library folder is `lib/<platform>-<abi>/`. ABI major must be 1 (`65536`). Image bytes are request parts. A JSON `base64` field is decoded into a part before `execute`.
+The library folder is `lib/<platform>-<abi>/`. Download it from `https://downloads.identixia.com/facesdk/2.0.1/lib/<platform>/`, together with the matching runtime library, `models/`, and `packages/`. ABI major must be 1 (`65536`). Image bytes are request parts. A JSON `base64` field is decoded into a part before `execute`.
 
 ## Python — `identixia-facesdk`
 
