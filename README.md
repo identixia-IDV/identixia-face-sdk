@@ -5,16 +5,16 @@ On-premise face recognition, face detection, and liveness detection for servers 
 This repository holds the public headers and documentation. Libraries, models, bindings, and the HTTP service are raw files on Cloudflare:
 
 ```
-https://downloads.identixia.com/facesdk/2.0.1/
+https://downloads.identixia.com/facesdk/2.0.3/
 ```
 
 Start with `FILES.json` for the file list and checksums. Public buckets do not list a folder, so download by exact path, for example:
 
 ```
-https://downloads.identixia.com/facesdk/2.0.1/lib/linux-x86_64/libidentixia_face.so
-https://downloads.identixia.com/facesdk/2.0.1/lib/linux-x86_64/libonnxruntime.so.1
-https://downloads.identixia.com/facesdk/2.0.1/models/catalog.ixm
-https://downloads.identixia.com/facesdk/2.0.1/models/recognition/recognition-s3.ixm
+https://downloads.identixia.com/facesdk/2.0.3/lib/linux-x86_64/libidentixia_face.so
+https://downloads.identixia.com/facesdk/2.0.3/lib/linux-x86_64/libonnxruntime.so.1
+https://downloads.identixia.com/facesdk/2.0.3/models/catalog.ixm
+https://downloads.identixia.com/facesdk/2.0.3/models/recognition/recognition-s3.ixm
 ```
 
 Identixia can also send one zip built from those raw files for the platform and product type on the license. The zip never includes `license.txt` or `grant.json`; those are issued per customer.
