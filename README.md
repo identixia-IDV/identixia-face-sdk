@@ -1,5 +1,10 @@
 # Identixia FaceSDK
 
+Commercial Face SDK for face recognition, liveness detection, and biometric verification on mobile, desktop, web, and server.
+
+<!-- identixia-sample-links -->
+See the [Identixia Face SDK sample apps](https://github.com/identixia-IDV/identixia-face-samples) for platform examples and [release downloads](https://github.com/identixia-IDV/identixia-face-samples/releases).
+
 On-premise face recognition, face detection, and liveness detection for servers and desktops.
 
 This repository holds the public headers and documentation. Libraries, models, bindings, and the HTTP service are raw files on Cloudflare:
