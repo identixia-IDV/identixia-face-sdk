@@ -51,7 +51,7 @@ hostOnly:
         executionId: e-warmUp
         requestId: r-warmUp
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         loaded:
@@ -95,7 +95,7 @@ hostOnly:
         executionId: e-getLicenseStatus
         requestId: r-getLicenseStatus
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         active: true
@@ -148,7 +148,7 @@ hostOnly:
         executionId: e-getLicenseStatus-expired
         requestId: r-getLicenseStatus-expired
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         active: false
@@ -199,7 +199,7 @@ hostOnly:
         executionId: e-activateLicense
         requestId: r-activateLicense
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         active: true
@@ -259,7 +259,7 @@ hostOnly:
         executionId: e-getMachineCode
         requestId: r-getMachineCode
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         machineCode: IXMC2.<base64url json>
@@ -294,10 +294,10 @@ local:
         executionId: e-getCapabilities
         requestId: r-getCapabilities
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
-        release: face.2.0.0
+        release: face.2.0.4
         platform: android-arm64-v8a
         pipelines:
         - mobile.inspect.v1
@@ -333,7 +333,7 @@ local:
         executionId: e-describeCapability
         requestId: r-describeCapability
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         id: face.detection
@@ -375,7 +375,7 @@ local:
         executionId: e-detectFaces
         requestId: r-detectFaces
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         orientation: NORMAL
@@ -402,7 +402,7 @@ local:
         executionId: e-detectFaces
         requestId: r-detectFaces
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.capture.v1
       result:
         orientation: NORMAL
@@ -444,7 +444,7 @@ local:
         executionId: e-getFaceLandmarks
         requestId: r-getFaceLandmarks
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         orientation: NORMAL
@@ -492,7 +492,7 @@ local:
         executionId: e-estimateAge
         requestId: r-estimateAge
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         orientation: NORMAL
@@ -549,7 +549,7 @@ local:
         executionId: e-getFaceAttributes
         requestId: r-getFaceAttributes
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         orientation: NORMAL
@@ -599,7 +599,7 @@ local:
         executionId: e-assessFaceQuality
         requestId: r-assessFaceQuality
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         orientation: NORMAL
@@ -642,7 +642,7 @@ local:
         executionId: e-assessFaceQuality
         requestId: r-assessFaceQuality
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         orientation: NORMAL
@@ -689,7 +689,7 @@ local:
         executionId: e-estimateHeadPose
         requestId: r-estimateHeadPose
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.inspect.v1
       result:
         orientation: NORMAL
@@ -745,7 +745,7 @@ local:
         executionId: e-extractFaceTemplate
         requestId: r-extractFaceTemplate
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.verify.v1
       result:
         templateRef: tpl-m1
@@ -794,7 +794,7 @@ local:
         executionId: e-compareFaces
         requestId: r-compareFaces
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.verify.v1
       result:
         similarityScore:
@@ -864,7 +864,7 @@ local:
         executionId: e-verifyFace
         requestId: r-verifyFace
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.verify.v1
       result:
         decision:
@@ -926,7 +926,7 @@ local:
         executionId: e-detectPresentationAttack
         requestId: r-detectPresentationAttack
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.pad.v1
       result:
         score:
@@ -962,7 +962,7 @@ local:
         state: error
         executionId: e-pad
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.pad.v1
       result: null
       error:
@@ -1005,7 +1005,7 @@ local:
         executionId: e-startSession
         requestId: r-startSession
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.capture.v1
       result:
         sessionId: sess-1
@@ -1058,7 +1058,7 @@ local:
         executionId: e-submitFrame
         requestId: r-submitFrame
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.capture.v1
       result:
         acceptedFrameSequence: 1
@@ -1115,7 +1115,7 @@ local:
         executionId: e-readSessionEvents
         requestId: r-readSessionEvents
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.capture.v1
       result:
         events:
@@ -1180,7 +1180,7 @@ local:
         executionId: e-finishSession
         requestId: r-finishSession
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.capture.v1
       result:
         sessionId: sess-1
@@ -1212,7 +1212,7 @@ local:
         executionId: e-cancelSession
         requestId: r-cancelSession
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.capture.v1
       result:
         cancelled: true
@@ -1249,7 +1249,7 @@ local:
         executionId: e-getBestShot
         requestId: r-getBestShot
         timestamp: '2026-12-17T00:00:00Z'
-        release: face.2.0.0
+        release: face.2.0.4
         pipeline: mobile.capture.v1
       result:
         trackId: track-1

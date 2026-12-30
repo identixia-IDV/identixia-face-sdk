@@ -1,5 +1,14 @@
 # Release notes
 
+## 2.0.4
+
+### Changed
+
+- **Model names.** Shipped models use neutral names such as `recognition/recognition-s3.ixm`. The names no longer describe the source models.
+- **Sealed catalog.** Each product ships `models/catalog.ixm`. The readable catalog, its signature, and the sidecar JSON files are not included.
+- **License checks.** A Docker host reports `docker_denied` before `platform_denied`. A grant that does not open returns `grant_locked` and leaves an already active license in place. A liveness key with no permission list allows eye and mouth attributes.
+- **Server memory.** The server library releases its decrypted copy of a model after the runtime has loaded it.
+
 ## 2.0.0
 
 ### New

@@ -5,21 +5,22 @@ On-premise face recognition, face detection, and liveness detection for servers 
 This repository holds the public headers and documentation. Libraries, models, bindings, and the HTTP service are raw files on Cloudflare:
 
 ```
-https://downloads.identixia.com/facesdk/2.0.3/
+https://downloads.identixia.com/facesdk/2.0.4/
 ```
 
 Start with `FILES.json` for the file list and checksums. Public buckets do not list a folder, so download by exact path, for example:
 
 ```
-https://downloads.identixia.com/facesdk/2.0.3/lib/linux-x86_64/libidentixia_face.so
-https://downloads.identixia.com/facesdk/2.0.3/lib/linux-x86_64/libonnxruntime.so.1
-https://downloads.identixia.com/facesdk/2.0.3/models/catalog.ixm
-https://downloads.identixia.com/facesdk/2.0.3/models/recognition/recognition-s3.ixm
+https://downloads.identixia.com/facesdk/2.0.4/lib/linux-x86_64/libidentixia_face.so
+https://downloads.identixia.com/facesdk/2.0.4/lib/linux-x86_64/libonnxruntime.so.1
+https://downloads.identixia.com/facesdk/2.0.4/models/catalog.ixm
+https://downloads.identixia.com/facesdk/2.0.4/models/recognition/recognition-s3.ixm
 ```
 
 Identixia can also send one zip built from those raw files for the platform and product type on the license. The zip never includes `license.txt` or `grant.json`; those are issued per customer.
 
-A license key is required to open the models.
+A license key is required to open the models. The grant belongs to one set of models: the 2.0.4 models need a `grant.json` issued
+for 2.0.4. A grant from an earlier release keeps opening that release's models, also with the 2.0.4 libraries.
 
 | Type | Family | Models |
 |---|---|---|

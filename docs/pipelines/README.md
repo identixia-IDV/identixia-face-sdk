@@ -1,6 +1,6 @@
 # Pipelines
 
-Release `face.2.0.0`. A pipeline is a commercial product. Server products are [server.yaml](server.yaml). Mobile products are [mobile.yaml](mobile.yaml). The HTTP service that opens them is [frameworks/server.md](../frameworks/server.md). The language package that calls the native library is [languages/server.md](../languages/server.md).
+Release `face.2.0.4`. A pipeline is a commercial product. Server products are [server.yaml](server.yaml). Mobile products are [mobile.yaml](mobile.yaml). The HTTP service that opens them is [frameworks/server.md](../frameworks/server.md). The language package that calls the native library is [languages/server.md](../languages/server.md).
 
 `ix_face_create` opens one product. The service opens every product in the licensed tier, each as its own context. `metadata.pipeline` is the product that ran the call.
 

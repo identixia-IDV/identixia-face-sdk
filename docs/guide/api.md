@@ -34,7 +34,7 @@ Every surface (HTTP, C ABI, language bindings, Android, iOS, and web kits) takes
 {
   "schema": "ix.face/1",
   "operation": "verifyFace",
-  "metadata": {"status": 0, "state": "completed", "executionId": "...", "requestId": "...", "timestamp": "...", "release": "face.2.0.0", "pipeline": "face.identity.method3.v1"},
+  "metadata": {"status": 0, "state": "completed", "executionId": "...", "requestId": "...", "timestamp": "...", "release": "face.2.0.4", "pipeline": "face.identity.method3.v1"},
   "result": {
     "similarityScore": {"value": 0.99439, "scale": "server3.curve.1", "direction": "higher"},
     "decision": {"verdict": "pass", "policy": "verify.selfie.v1", "threshold": 0.7},

@@ -7,7 +7,7 @@
     "executionId": "e-getMachineCode",
     "requestId": "r-getMachineCode",
     "timestamp": "2026-12-17T00:00:00Z",
-    "release": "face.2.0.0",
+    "release": "face.2.0.4",
     "pipeline": "mobile.inspect.v1"
   },
   "result": {

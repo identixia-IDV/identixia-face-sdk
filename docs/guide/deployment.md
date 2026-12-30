@@ -45,7 +45,7 @@ Each operation's models load on first use; the recognition model takes 5 to 22 s
 
 ```dockerfile
 FROM python:3.12-slim
-COPY identixia-facesdk-2.0.0 /opt/identixia
+COPY identixia-facesdk-2.0.4 /opt/identixia
 ENV IDENTIXIA_LIBRARY=/opt/identixia/lib/linux-x86_64/libidentixia_face.so \
     FACE_MODEL_ROOT=/opt/identixia/models FACE_THREADS=2
 EXPOSE 9470 9471

@@ -28,7 +28,7 @@ These designed targets were not produced in this release: Linux armv7, Linux ris
 ## Release tree
 
 ```text
-identixia-facesdk-2.0.0/
+identixia-facesdk-2.0.4/
   include/identixia_face.h
   models/
   lib/macos-arm64/

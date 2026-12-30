@@ -1,5 +1,5 @@
 schema: ix.face/1
-release: face.2.0.0
+release: face.2.0.4
 rule: >
   A mobile pipeline is a commercial on-device product. The language
   package opens it through the platform ABI or the named functions. A handoff product keeps the

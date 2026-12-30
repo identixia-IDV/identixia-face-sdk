@@ -18,7 +18,7 @@ Each block is stored as the shortest of these lossless forms. Mode 0 is the raw 
 
 ## Names
 
-`<group>/<group>-<edition><n>.ixm`, lowercase. The group is the task (`detection`, `landmarks`, `alignment`, `recognition`, `attributes`, `quality`, `eyes`, `age`, `deepfake`, `liveness`), the edition is `m` for on-device models and `s` for server models, and `n` numbers the files of a group. The server 512-d recognition extractor is `recognition/recognition-s3.ixm`; the mobile extractor is `recognition/recognition-m2.ixm`. The artifact id is the path without `.ixm`, then `@` and the release, such as `recognition/recognition-s3@2.0.0`. A new byte sequence gets a new artifact id.
+`<group>/<group>-<edition><n>.ixm`, lowercase. The group is the task (`detection`, `landmarks`, `alignment`, `recognition`, `attributes`, `quality`, `eyes`, `age`, `deepfake`, `liveness`), the edition is `m` for on-device models and `s` for server models, and `n` numbers the files of a group. The server 512-d recognition extractor is `recognition/recognition-s3.ixm`; the mobile extractor is `recognition/recognition-m2.ixm`. The artifact id is the path without `.ixm`, then `@` and the release, such as `recognition/recognition-s3@2.0.4`. A new byte sequence gets a new artifact id.
 
 ## Layout
 

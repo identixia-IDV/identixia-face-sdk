@@ -21,7 +21,7 @@ This guide is for teams evaluating, integrating, and operating the SDK. The refe
 | [Security and privacy](security.md) | On-premise processing, SDK protection, templates, and building GDPR, BIPA, and CCPA compliant products |
 | [FAQ and troubleshooting](faq.md) | Common questions and fixes |
 | [Glossary](glossary.md) | TAR, FMR, EER, APCER, BPCER, and other biometric terms |
-| [Release notes](release-notes.md) | What changed in 2.0.0 |
+| [Release notes](release-notes.md) | What changed in each release |
 
 Reference:
 

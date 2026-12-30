@@ -8,7 +8,7 @@ Every successful and failed operation uses one JSON object. Field names do not c
 |---|---|---|
 | `schema` | `ix.face/1` | Required on every request and response. A new major (`ix.face/2`) may remove or rename fields. A later minor may add optional fields. Readers ignore unknown fields |
 | ABI | `65536` (`1.0`) | High 16 bits are the major. `ix_face_create` requires major 1. A new minor may add optional struct tail fields. `struct_size` lets an older caller omit them |
-| `metadata.release` | `face.2.0.0` | The SDK and model combination. A new release may change scores. It does not change `schema` by itself |
+| `metadata.release` | `face.2.0.4` | The SDK and model combination. A new release may change scores. It does not change `schema` by itself |
 | `metadata.pipeline` | one id from [pipelines/server.yaml](pipelines/server.yaml) or [pipelines/mobile.yaml](pipelines/mobile.yaml) | The pipeline opened for the call. `/api/face/v1` is the HTTP major. A new pipeline major is a new id |
 | template `formatId` | `server3.identify.v1` or `mobile.v5` | Compared before any similarity value is used. A mismatch is `template_incompatible` |
 | similarity `scale` | `server3.curve.1` on the server, `mobile.v5` on the device | The number is meaningful only with its scale and direction |
@@ -27,7 +27,7 @@ Every successful and failed operation uses one JSON object. Field names do not c
     "executionId": "e1",
     "requestId": "r1",
     "timestamp": "2026-12-17T00:00:00Z",
-    "release": "face.2.0.0",
+    "release": "face.2.0.4",
     "pipeline": "face.analyze.v1"
   },
   "result": {},

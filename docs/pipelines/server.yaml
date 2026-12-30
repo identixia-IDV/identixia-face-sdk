@@ -1,5 +1,5 @@
 schema: ix.face/1
-release: face.2.0.0
+release: face.2.0.4
 rule: >
   A pipeline is a commercial product. ix_face_create opens that product.
   metadata.pipeline copies the id. The service in frameworks/server.md
